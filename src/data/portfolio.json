@@ -334,7 +334,7 @@
       "subtitle": "Graph Algorithm Visualizer",
       "year": "2025",
       "featured": false,
-      "vercelHost": "github.com/Nitish-kumar-01/Path-Finder",
+      "vercelHost": "pathfinder-iota-roan.vercel.app",
       "previewImage": "/previews/pathfinder-cover.jpg",
       "oneLiner": "Interactive grid visualizer demonstrating step-by-step pathfinding across A*, Dijkstra's, Best-First Search, BFS, and DFS with adjustable speed controls.",
       "tech": [
@@ -347,7 +347,7 @@
       ],
       "links": {
         "github": "https://github.com/Nitish-kumar-01/Path-Finder",
-        "live": null
+        "live": "https://pathfinder-iota-roan.vercel.app"
       },
       "highlights": [
         "Visualizes A*, Dijkstra's, Best-First Search, Breadth-First Search (BFS), and Depth-First Search (DFS) step by step on an interactive grid.",
@@ -367,11 +367,11 @@
         "solution": "Recorded visited nodes and parent pointers in order during traversal, then animated the replay queue at configurable frame intervals before highlighting the optimal path.",
         "results": [
           "Side-by-side visual comparison of A*, Dijkstra, Best-First Search, BFS, and DFS.",
-          "Open-source repository published on GitHub."
+          "Live web application deployed on Vercel at pathfinder-iota-roan.vercel.app."
         ],
         "improvements": [
           "Add recursive division & randomized Prim's maze generators.",
-          "Deploy a live Vercel build linked directly to the portfolio."
+          "Add diagonal movement and weighted terrain cells."
         ]
       }
     }
