@@ -70,13 +70,13 @@ export default function MessageModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-strong bg-surface p-6 shadow-2xl"
+        className="nb-card w-full max-w-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-line pb-4">
+        <div className="flex items-center justify-between gap-3 border-b-2 border-line p-4">
           <div>
-            <h2 className="font-heading text-xl font-bold text-ink">Send me a message</h2>
-            <p className="mt-1 text-xs text-muted">
+            <h2 className="font-heading text-lg font-bold text-ink">Send me a message</h2>
+            <p className="mt-0.5 text-xs text-muted">
               A question, full-time SDE opportunity, or just a hello — everyone&apos;s welcome.
             </p>
           </div>
@@ -84,13 +84,13 @@ export default function MessageModal({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close message dialog"
-            className="rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-ink"
+            className="flex h-8 w-8 items-center justify-center border-2 border-line bg-elevated text-xl leading-none text-ink hover:border-[var(--tn-blue)] hover:text-[var(--tn-blue)]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-3.5 p-5" noValidate>
           <input
             type="text"
             name="website"
@@ -103,7 +103,7 @@ export default function MessageModal({ open, onClose }) {
           />
 
           <div>
-            <label htmlFor="modal-name" className="block font-mono text-xs text-muted">
+            <label htmlFor="modal-name" className="block font-mono text-xs font-semibold text-ink">
               Name or alias
             </label>
             <input
@@ -112,27 +112,27 @@ export default function MessageModal({ open, onClose }) {
               required
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              placeholder="Recruiter / Engineer name"
-              className="mt-1 w-full rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-cyan-400 focus:outline-none"
+              placeholder="Use a made-up name if you prefer to stay anonymous."
+              className="mt-1 w-full border-2 border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-[var(--tn-blue)] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="modal-contact" className="block font-mono text-xs text-muted">
-              Email or LinkedIn link (optional)
+            <label htmlFor="modal-contact" className="block font-mono text-xs font-semibold text-ink">
+              Social handle or email (optional)
             </label>
             <input
               id="modal-contact"
               type="text"
               value={form.contact}
               onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))}
-              placeholder="you@company.com or linkedin.com/in/..."
-              className="mt-1 w-full rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-cyan-400 focus:outline-none"
+              placeholder="Leave a way to reach you if you'd like a reply."
+              className="mt-1 w-full border-2 border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-[var(--tn-blue)] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="modal-msg" className="block font-mono text-xs text-muted">
+            <label htmlFor="modal-msg" className="block font-mono text-xs font-semibold text-ink">
               Message
             </label>
             <textarea
@@ -142,32 +142,36 @@ export default function MessageModal({ open, onClose }) {
               value={form.message}
               onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
               placeholder="Full-time SDE role details or message..."
-              className="mt-1 w-full rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle focus:border-cyan-400 focus:outline-none"
+              className="mt-1 w-full border-2 border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-[var(--tn-blue)] focus:outline-none"
             />
           </div>
 
           {status.text && (
             <p
-              className={`font-mono text-xs ${
-                status.type === 'error' ? 'text-rose-400' : 'text-emerald-400'
-              }`}
+              className="font-mono text-xs font-semibold"
+              style={{ color: status.type === 'error' ? 'var(--tn-red)' : 'var(--tn-green)' }}
             >
               {status.text}
             </p>
           )}
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex items-center justify-end gap-3 pt-1">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-line px-4 py-2 text-xs font-medium text-muted hover:text-ink"
+              className="font-mono text-xs text-muted underline underline-offset-4 hover:text-ink"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={status.type === 'submitting'}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-cyan-400 disabled:opacity-60"
+              className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+              style={{
+                borderColor: 'var(--tn-blue)',
+                color: 'var(--tn-blue)',
+                backgroundColor: 'var(--accent-primary-soft)',
+              }}
             >
               <Send className="h-3.5 w-3.5" />
               <span>{status.type === 'submitting' ? 'Sending...' : 'Send message →'}</span>

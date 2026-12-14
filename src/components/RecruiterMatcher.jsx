@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Briefcase, X } from 'lucide-react';
 import portfolio from '../data/portfolio.json';
 
 const PRESET_ROLES = [
-  { id: 'all', label: 'Full Portfolio', keywords: '' },
+  { id: 'all', label: 'Full portfolio', keywords: '' },
   {
     id: 'backend',
     label: 'Backend SDE',
@@ -46,8 +46,10 @@ export default function RecruiterMatcher({ onFilterTech }) {
 
     const matchedProjects = portfolio.projects.filter((p) => {
       const haystack = `${p.name} ${p.subtitle} ${p.oneLiner} ${p.tech.join(' ')}`.toLowerCase();
-      return matchedSkills.some((s) => haystack.includes(s.toLowerCase())) ||
-        effectiveText.split(/\s+/).some((w) => w.length > 3 && haystack.includes(w));
+      return (
+        matchedSkills.some((s) => haystack.includes(s.toLowerCase())) ||
+        effectiveText.split(/\s+/).some((w) => w.length > 3 && haystack.includes(w))
+      );
     });
 
     return {
@@ -57,64 +59,66 @@ export default function RecruiterMatcher({ onFilterTech }) {
   }, [effectiveText, allSkills]);
 
   return (
-    <div className="rounded-2xl border border-line bg-surface/90 p-4 shadow-lg backdrop-blur-md sm:p-5">
+    <div className="border-2 border-dashed border-line bg-elevated/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="rounded-xl bg-cyan-500/15 p-2 text-accent">
-            <Sparkles className="h-4 w-4" />
-          </div>
-          <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-accent">
-              For Recruiters
-            </p>
-            <h2 className="font-heading text-sm font-bold text-ink sm:text-base">
-              Hiring? Tailor this portfolio to your role
-            </h2>
-          </div>
+        <div>
+          <span className="nb-section-label">For recruiters</span>
+          <h2 className="mt-1 font-heading text-sm font-bold text-ink sm:text-base">
+            Hiring? Tailor this portfolio
+          </h2>
+          <p className="text-xs text-muted">
+            Pick a target role or paste a job description to highlight relevant projects and skills.
+          </p>
         </div>
 
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="rounded-xl border border-strong bg-elevated px-3 py-1.5 font-mono text-xs font-medium text-ink transition hover:border-cyan-400/50"
+          aria-label="Toggle job description input"
+          className="nb-shadow-sm flex h-8 w-8 items-center justify-center border-2 border-line bg-surface font-mono text-base font-bold text-ink transition hover:border-[var(--tn-blue)] hover:text-[var(--tn-blue)]"
         >
-          {expanded ? 'Hide Matcher' : '+ Paste JD / Role'}
+          {expanded ? '−' : '+'}
         </button>
       </div>
 
       {/* Role Quick Pills */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {PRESET_ROLES.map((role) => (
-          <button
-            key={role.id}
-            type="button"
-            onClick={() => {
-              setActivePreset(role.id);
-              setCustomJd('');
-              onFilterTech?.(null);
-            }}
-            className={`rounded-lg px-2.5 py-1 font-mono text-xs transition ${
-              activePreset === role.id && !customJd
-                ? 'bg-cyan-500 font-semibold text-zinc-950'
-                : 'border border-line bg-elevated text-muted hover:text-ink'
-            }`}
-          >
-            {role.label}
-          </button>
-        ))}
+        {PRESET_ROLES.map((role) => {
+          const active = activePreset === role.id && !customJd;
+          return (
+            <button
+              key={role.id}
+              type="button"
+              onClick={() => {
+                setActivePreset(role.id);
+                setCustomJd('');
+                onFilterTech?.(null);
+              }}
+              className="nb-shadow-sm cursor-pointer border-2 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider transition"
+              style={{
+                borderColor: active ? 'var(--tn-blue)' : 'var(--border-subtle)',
+                color: active ? '#000' : 'var(--text-secondary)',
+                backgroundColor: active ? 'var(--tn-blue)' : 'var(--bg-surface)',
+              }}
+            >
+              {role.label}
+            </button>
+          );
+        })}
       </div>
 
       {expanded && (
-        <div className="mt-3 space-y-2 border-t border-line pt-3">
+        <div className="mt-3 space-y-2 border-t-2 border-line pt-3">
           <div className="flex items-center justify-between">
             <label htmlFor="jd-input" className="font-mono text-[11px] text-muted">
-              Paste job description keywords (instant client-side match):
+              Paste job description keywords:
             </label>
             {customJd && (
               <button
                 type="button"
                 onClick={() => setCustomJd('')}
-                className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-[11px] underline"
+                style={{ color: 'var(--tn-blue)' }}
               >
                 <X className="h-3 w-3" />
                 <span>Reset</span>
@@ -127,23 +131,24 @@ export default function RecruiterMatcher({ onFilterTech }) {
             value={customJd}
             onChange={(e) => setCustomJd(e.target.value)}
             placeholder="e.g., Node.js, Express, MongoDB, JWT, Socket.IO, Redis, Docker, C++..."
-            className="w-full rounded-xl border border-line bg-elevated px-3 py-2 font-mono text-xs text-ink placeholder:text-subtle focus:border-cyan-400 focus:outline-none"
+            className="w-full border-2 border-line bg-surface px-3 py-2 font-mono text-xs text-ink placeholder:text-subtle focus:border-[var(--tn-blue)] focus:outline-none"
           />
         </div>
       )}
 
       {/* Tailored Match Output */}
       {matchResult && (
-        <div className="mt-3 rounded-xl border border-cyan-500/25 bg-elevated/70 p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-              <Briefcase className="h-3.5 w-3.5" />
-              <span>
-                {matchResult.skills.length} matching skills · {matchResult.projects.length}{' '}
-                relevant projects
-              </span>
+        <div className="mt-3 border-2 border-line bg-surface p-3">
+          <span
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold"
+            style={{ color: 'var(--tn-green)' }}
+          >
+            <Briefcase className="h-3.5 w-3.5" />
+            <span>
+              {matchResult.skills.length} matching skills · {matchResult.projects.length} relevant
+              projects
             </span>
-          </div>
+          </span>
 
           {matchResult.skills.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -152,7 +157,12 @@ export default function RecruiterMatcher({ onFilterTech }) {
                   key={skill}
                   type="button"
                   onClick={() => onFilterTech?.(skill)}
-                  className="rounded-md border border-cyan-500/35 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-accent hover:bg-cyan-500/20"
+                  className="nb-tag cursor-pointer px-2 py-0.5 font-mono"
+                  style={{
+                    borderColor: 'var(--tn-blue)',
+                    color: 'var(--tn-blue)',
+                    backgroundColor: 'var(--bg-surface-elevated)',
+                  }}
                 >
                   ✓ {skill}
                 </button>
@@ -165,10 +175,10 @@ export default function RecruiterMatcher({ onFilterTech }) {
               <Link
                 key={p.slug}
                 to={`/projects/${p.slug}`}
-                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-ink hover:border-cyan-400/50"
+                className="nb-shadow-sm inline-flex items-center gap-1 border-2 border-line bg-elevated px-2.5 py-1 font-mono text-[11px] font-bold text-ink hover:border-[var(--tn-blue)]"
               >
                 <span>{p.name}</span>
-                <ArrowRight className="h-3 w-3 text-accent" />
+                <ArrowRight className="h-3 w-3" style={{ color: 'var(--tn-blue)' }} />
               </Link>
             ))}
           </div>

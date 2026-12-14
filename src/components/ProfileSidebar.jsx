@@ -29,11 +29,11 @@ const STACK_CHIPS = [
   { name: 'Vercel', group: 'infra' },
 ];
 
-const GROUP_STYLES = {
-  language: 'border-cyan-500/35 text-accent bg-cyan-500/10',
-  framework: 'border-purple-500/35 text-purple-300 bg-purple-500/10',
-  database: 'border-emerald-500/35 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10',
-  infra: 'border-amber-500/35 text-amber-700 dark:text-amber-300 bg-amber-500/10',
+const GROUP_COLORS = {
+  language: 'var(--tn-blue)',
+  framework: 'var(--tn-purple)',
+  database: 'var(--tn-green)',
+  infra: 'var(--tn-orange)',
 };
 
 const HIGHLIGHTS = [
@@ -49,7 +49,7 @@ const HIGHLIGHTS = [
 const INTERESTS = [
   'Backend & API Architecture',
   'Real-Time Systems (WebSockets)',
-  'Distributed Systems & Caching',
+  'System Design & Databases',
   'Data Structures & Algorithms',
 ];
 
@@ -70,96 +70,112 @@ export default function ProfileSidebar({
   };
 
   return (
-    <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-      {/* 1. Identity Card */}
-      <div className="rounded-2xl border border-line bg-surface/90 p-5 shadow-lg backdrop-blur-md">
-        <div className="flex items-start gap-3.5">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-strong bg-elevated font-mono text-xl font-bold text-accent shadow-inner">
-            NK
-            <span
-              title="Open to Full-Time SDE Roles"
-              className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-surface bg-emerald-500"
-            />
-          </div>
+    <aside className="flex w-full shrink-0 flex-col gap-4 lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:w-72 lg:self-start lg:overflow-y-auto no-scrollbar xl:w-80">
+      {/* 1. Profile Card (.nb-card with h-1 accent top bar) */}
+      <div className="nb-card flex shrink-0 flex-col gap-4 p-4 sm:p-5">
+        <div className="-mx-4 -mt-4 mb-0 h-1.5 sm:-mx-5 sm:-mt-5" style={{ background: 'var(--tn-blue)' }} />
 
+        <div className="flex items-center gap-3 pt-1">
+          <div
+            className="flex h-12 w-12 shrink-0 items-center justify-center border-2 bg-elevated font-mono text-lg font-bold sm:h-14 sm:w-14"
+            style={{ borderColor: 'var(--tn-blue)', color: 'var(--tn-blue)' }}
+          >
+            NK
+          </div>
           <div className="min-w-0">
-            <h1 className="font-heading text-2xl font-bold tracking-tight text-ink">
+            <h1 className="font-heading text-xl font-bold leading-tight text-ink">
               {identity.name}
             </h1>
-            <p className="font-mono text-xs text-accent">Software Developer · IIT (BHU)</p>
-            <p className="mt-1 flex items-center gap-1 font-mono text-[11px] text-muted">
+            <p className="font-mono text-xs font-semibold" style={{ color: 'var(--tn-blue)' }}>
+              Software Developer
+            </p>
+            <p className="mt-0.5 flex items-center gap-1 font-mono text-[11px] text-muted">
               <MapPin className="h-3 w-3 shrink-0" />
               <span>Varanasi, India</span>
             </p>
           </div>
         </div>
 
-        <p className="mt-4 rounded-xl border border-line bg-elevated/60 px-3 py-2 font-mono text-xs italic text-muted">
-          &quot;I build secure backends &amp; fast systems.&quot;
+        <p className="font-mono text-xs leading-relaxed text-muted">
+          I build systems that stay fast under pressure.
         </p>
 
-        {/* Status Pill */}
-        <div className="mt-3 inline-flex w-full items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-          <span className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+        {/* Status + Contact Box */}
+        <div className="nb-card-sm flex shrink-0 flex-col gap-2 px-3.5 py-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span
+              className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider"
+              style={{ color: 'var(--tn-green)' }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span
+                  className="absolute inline-flex h-full w-full animate-ping opacity-75"
+                  style={{ backgroundColor: 'var(--tn-green)' }}
+                />
+                <span
+                  className="relative inline-flex h-2 w-2"
+                  style={{ backgroundColor: 'var(--tn-green)' }}
+                />
+              </span>
+              <span>Open to Full-Time SDE</span>
             </span>
-            <span>Open to Full-Time SDE</span>
-          </span>
-          <span>2027 Batch</span>
+            <span className="font-mono text-[10px] text-subtle">&apos;27</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="flex items-center justify-between gap-2 text-left font-mono text-xs text-muted transition-colors hover:text-ink"
+          >
+            <span className="flex items-center gap-1.5 truncate">
+              <Mail className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--tn-blue)' }} />
+              <span className="truncate">{identity.email}</span>
+            </span>
+            {copied ? (
+              <Check className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--tn-green)' }} />
+            ) : (
+              <Copy className="h-3 w-3 shrink-0 opacity-70" />
+            )}
+          </button>
         </div>
 
-        {/* Contact Email Quick Copy */}
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="mt-3 flex w-full items-center justify-between rounded-xl border border-line bg-elevated/70 px-3 py-2 font-mono text-xs text-ink transition hover:border-strong"
-        >
-          <span className="flex items-center gap-2 truncate">
-            <Mail className="h-3.5 w-3.5 shrink-0 text-accent" />
-            <span className="truncate">{identity.email}</span>
-          </span>
-          {copied ? (
-            <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-          ) : (
-            <Copy className="h-3.5 w-3.5 shrink-0 text-subtle" />
-          )}
-        </button>
-
-        {/* Primary Action Buttons */}
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
+        {/* Neo-Brutalist Action Buttons */}
+        <div className="flex flex-col gap-2.5">
           <Link
             to="/resume"
             onClick={() => trackEvent('resume_cta_click', { location: 'sidebar' })}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-strong bg-elevated px-3 py-2.5 text-xs font-semibold text-ink transition hover:border-cyan-400/50"
+            className="nb-shadow-sm flex items-center justify-center gap-2 border-2 bg-surface px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all hover:-translate-x-[2px] hover:-translate-y-[2px]"
+            style={{ borderColor: 'var(--tn-blue)', color: 'var(--tn-blue)' }}
           >
-            <FileText className="h-3.5 w-3.5 text-accent" />
+            <FileText className="h-3.5 w-3.5" />
             <span>View Resume</span>
           </Link>
 
           <button
             type="button"
             onClick={onOpenMessageModal}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cyan-500 px-3 py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-cyan-400"
+            className="nb-shadow-sm flex w-full items-center justify-center gap-2 border-2 px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all hover:-translate-x-[2px] hover:-translate-y-[2px]"
+            style={{
+              borderColor: 'var(--tn-purple)',
+              color: 'var(--tn-purple)',
+              backgroundColor: 'rgba(187, 154, 247, 0.08)',
+            }}
           >
             <MessageSquarePlus className="h-3.5 w-3.5" />
-            <span>Send Message</span>
+            <span>Send a message</span>
           </button>
         </div>
 
-        {/* Socials */}
-        <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">
-            Socials
-          </span>
-          <div className="flex items-center gap-2">
+        {/* Square Social Icon Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-line pt-3">
+          <span className="nb-section-label">Socials</span>
+          <div className="flex flex-wrap gap-2">
             <a
               href={identity.links.github}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="rounded-lg border border-line bg-elevated p-2 text-muted transition hover:border-strong hover:text-ink"
+              className="nb-shadow-sm flex h-9 w-9 items-center justify-center border-2 border-line bg-elevated text-muted transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:border-[var(--tn-blue)] hover:text-[var(--tn-blue)]"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -168,15 +184,22 @@ export default function ProfileSidebar({
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="rounded-lg border border-line bg-elevated p-2 text-muted transition hover:border-strong hover:text-ink"
+              className="nb-shadow-sm flex h-9 w-9 items-center justify-center border-2 border-line bg-elevated text-muted transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:border-[var(--tn-blue)] hover:text-[var(--tn-blue)]"
             >
               <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={`mailto:${identity.email}`}
+              aria-label="Email"
+              className="nb-shadow-sm flex h-9 w-9 items-center justify-center border-2 border-line bg-elevated text-muted transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:border-[var(--tn-blue)] hover:text-[var(--tn-blue)]"
+            >
+              <Mail className="h-4 w-4" />
             </a>
             <button
               type="button"
               onClick={onOpenTerminal}
               aria-label="Open Terminal"
-              className="rounded-lg border border-line bg-elevated p-2 text-accent transition hover:border-strong"
+              className="nb-shadow-sm flex h-9 w-9 items-center justify-center border-2 border-line bg-elevated text-muted transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:border-[var(--tn-purple)] hover:text-[var(--tn-purple)]"
             >
               <Terminal className="h-4 w-4" />
             </button>
@@ -184,19 +207,18 @@ export default function ProfileSidebar({
         </div>
       </div>
 
-      {/* 2. Tech Stack Bento */}
-      <div className="rounded-2xl border border-line bg-surface/90 p-5 shadow-lg backdrop-blur-md">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-ink">
-            Tech Stack
-          </h2>
+      {/* 2. Tech Stack Bento Card */}
+      <div className="nb-card flex shrink-0 flex-col gap-3 p-3 sm:p-4">
+        <div className="flex items-center justify-between">
+          <span className="nb-section-label">Tech Stack</span>
           {selectedTech && (
             <button
               type="button"
               onClick={() => onSelectTech(null)}
-              className="font-mono text-[11px] text-accent hover:underline"
+              className="cursor-pointer font-mono text-[11px] underline underline-offset-4"
+              style={{ color: 'var(--tn-blue)' }}
             >
-              Clear filter
+              Show all
             </button>
           )}
         </div>
@@ -204,16 +226,18 @@ export default function ProfileSidebar({
         <div className="flex flex-wrap gap-1.5">
           {STACK_CHIPS.map((chip) => {
             const active = selectedTech === chip.name;
+            const c = GROUP_COLORS[chip.group];
             return (
               <button
                 key={chip.name}
                 type="button"
                 onClick={() => onSelectTech(active ? null : chip.name)}
-                className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition ${
-                  active
-                    ? 'border-cyan-400 bg-cyan-500 font-semibold text-zinc-950'
-                    : `${GROUP_STYLES[chip.group]} hover:opacity-90`
-                }`}
+                className="nb-tag cursor-pointer px-2 py-0.5 font-mono transition-all hover:-translate-y-[1px]"
+                style={{
+                  borderColor: active ? c : undefined,
+                  color: active ? '#000' : c,
+                  backgroundColor: active ? c : 'var(--bg-surface-elevated)',
+                }}
               >
                 {chip.name}
               </button>
@@ -221,48 +245,48 @@ export default function ProfileSidebar({
           })}
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-3 border-t border-line pt-2.5 font-mono text-[10px] text-subtle">
-          <span className="text-accent">● language</span>
-          <span className="text-purple-400">● framework</span>
-          <span className="text-emerald-500">● database</span>
-          <span className="text-amber-400">● infra</span>
+        <div className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-[10px]">
+          <span style={{ color: 'var(--tn-blue)' }}>language</span>
+          <span style={{ color: 'var(--tn-purple)' }}>framework</span>
+          <span style={{ color: 'var(--tn-orange)' }}>infra</span>
+          <span style={{ color: 'var(--tn-green)' }}>database</span>
         </div>
       </div>
 
-      {/* 3. Highlights Marquee */}
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface/90 p-4 shadow-lg backdrop-blur-md">
-        <h2 className="mb-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink">
-          Highlights
-        </h2>
+      {/* 3. Highlights Marquee Card */}
+      <div className="nb-card block shrink-0 overflow-hidden py-3">
+        <div className="px-3 pb-2 sm:px-4">
+          <span className="nb-section-label">Highlights</span>
+        </div>
         <div className="overflow-hidden">
-          <div className="animate-marquee gap-3">
+          <div className="animate-marquee">
             {[...HIGHLIGHTS, ...HIGHLIGHTS].map((h, i) => (
-              <div
+              <span
                 key={`${h.metric}-${i}`}
-                className="flex shrink-0 items-center gap-2 rounded-xl border border-line bg-elevated px-3 py-1.5 font-mono text-xs"
+                className="nb-shadow-sm mr-3 inline-flex shrink-0 items-center gap-2 whitespace-nowrap border border-line bg-elevated px-3 py-1.5 font-mono text-xs"
               >
-                <span className="font-bold text-accent">{h.metric}</span>
+                <span className="font-bold" style={{ color: 'var(--tn-yellow)' }}>
+                  {h.metric}
+                </span>
                 <span className="text-subtle">—</span>
-                <span className="text-muted">{h.label}</span>
-              </div>
+                <span className="text-ink">{h.label}</span>
+              </span>
             ))}
           </div>
         </div>
       </div>
 
-      {/* 4. Interests */}
-      <div className="rounded-2xl border border-line bg-surface/90 p-5 shadow-lg backdrop-blur-md">
-        <h2 className="mb-3 font-heading text-xs font-bold uppercase tracking-wider text-ink">
-          Interests
-        </h2>
-        <ul className="space-y-1.5 font-mono text-xs text-muted">
+      {/* 4. Interests Card (Dashed Neo-Brutalist Box) */}
+      <div className="flex shrink-0 flex-col gap-3 border border-dashed border-line bg-surface p-4">
+        <span className="nb-section-label">Interests</span>
+        <div className="flex flex-col gap-1.5">
           {INTERESTS.map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <span className="text-accent">→</span>
+            <div key={item} className="flex items-center gap-2 font-mono text-xs text-muted">
+              <span style={{ color: 'var(--tn-blue)' }}>→</span>
               <span>{item}</span>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </aside>
   );

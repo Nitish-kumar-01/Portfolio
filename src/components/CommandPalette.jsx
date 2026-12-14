@@ -147,7 +147,7 @@ export default function CommandPalette({ open, onClose, onOpenTerminal }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-strong bg-surface shadow-2xl"
+        className="nb-card w-full max-w-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">

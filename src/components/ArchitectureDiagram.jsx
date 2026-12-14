@@ -9,7 +9,7 @@ export default function ArchitectureDiagram({ nodes }) {
   const activeNode = nodes[activeIndex] || nodes[0];
 
   return (
-    <section className="mt-8 rounded-2xl border border-line bg-surface p-6">
+    <section className="nb-card-sm mt-8 p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Cpu className="h-5 w-5 text-accent" />
@@ -29,10 +29,10 @@ export default function ArchitectureDiagram({ nodes }) {
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`flex w-full flex-col justify-between rounded-xl border p-4 text-left transition ${
+                className={`flex w-full flex-col justify-between border-2 p-4 text-left transition ${
                   isSelected
-                    ? 'border-cyan-400 bg-cyan-500/10 shadow-md'
-                    : 'border-line bg-elevated/70 hover:border-strong'
+                    ? 'border-[var(--tn-blue)] bg-elevated'
+                    : 'border-line bg-surface hover:border-[var(--tn-blue)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -57,7 +57,7 @@ export default function ArchitectureDiagram({ nodes }) {
       </div>
 
       {/* Active Layer Inspector */}
-      <div className="mt-4 rounded-xl border border-cyan-500/25 bg-canvas p-4">
+      <div className="mt-4 border-2 border-[var(--tn-blue)] bg-canvas p-4">
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
           <span className="rounded bg-cyan-500/15 px-2 py-0.5 font-semibold text-accent">
             Selected: Layer 0{activeIndex + 1}

@@ -1,37 +1,33 @@
 import { useEffect, useState } from 'react';
 import ProfileSidebar from '../components/ProfileSidebar';
-import RecruiterMatcher from '../components/RecruiterMatcher';
 import IdeWorkspace from '../components/IdeWorkspace';
 
-export default function HomePage({ onOpenMessageModal, onOpenTerminal }) {
+export default function HomePage({ onOpenMessageModal, onOpenTerminal, onOpenCommand }) {
   const [selectedTech, setSelectedTech] = useState(null);
 
   useEffect(() => {
-    document.title = 'Nitish Kumar — Software Developer · IIT (BHU) · Full-Stack & CP';
+    document.title = 'Nitish Kumar — Software Developer · IIT (BHU)';
   }, []);
 
   return (
-    <main id="main-content" className="relative z-10 py-6 sm:py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Left Sticky Bento Sidebar */}
-          <div className="lg:col-span-4">
-            <ProfileSidebar
-              selectedTech={selectedTech}
-              onSelectTech={setSelectedTech}
-              onOpenMessageModal={onOpenMessageModal}
-              onOpenTerminal={onOpenTerminal}
-            />
-          </div>
-
-          {/* Right IDE File-Tab Workspace */}
-          <div className="space-y-6 lg:col-span-8">
-            <RecruiterMatcher onFilterTech={setSelectedTech} />
-            <IdeWorkspace
-              selectedTech={selectedTech}
-              onClearTech={() => setSelectedTech(null)}
-            />
-          </div>
+    <main
+      id="main-content"
+      className="relative z-10 flex min-h-screen flex-col items-stretch p-2 sm:p-4 md:p-8"
+    >
+      <div className="mx-auto w-full max-w-[90rem]">
+        <div className="flex flex-col items-stretch gap-4 lg:flex-row lg:items-start">
+          <ProfileSidebar
+            selectedTech={selectedTech}
+            onSelectTech={setSelectedTech}
+            onOpenMessageModal={onOpenMessageModal}
+            onOpenTerminal={onOpenTerminal}
+          />
+          <IdeWorkspace
+            selectedTech={selectedTech}
+            onSelectTech={setSelectedTech}
+            onOpenCommand={onOpenCommand}
+            onOpenTerminal={onOpenTerminal}
+          />
         </div>
       </div>
     </main>

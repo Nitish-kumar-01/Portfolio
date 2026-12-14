@@ -38,13 +38,13 @@ export default function ProjectDetailPage() {
     <main id="main-content" className="py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Top Breadcrumb & Quick Links */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
+        <div className="nb-card-sm flex flex-wrap items-center justify-between gap-4 p-4">
           <Link
-            to="/#projects"
-            className="inline-flex items-center gap-2 font-mono text-xs text-muted transition hover:text-ink"
+            to="/"
+            className="inline-flex items-center gap-2 font-mono text-xs font-bold text-muted transition hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to Projects</span>
+            <span>Back to Workspace</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
@@ -53,7 +53,8 @@ export default function ProjectDetailPage() {
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-cyan-400"
+                className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 px-3.5 py-2 font-mono text-xs font-bold uppercase text-black"
+                style={{ borderColor: 'var(--tn-blue)', backgroundColor: 'var(--tn-blue)' }}
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>Live Vercel App</span>
@@ -63,7 +64,7 @@ export default function ProjectDetailPage() {
               href={githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-strong bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-cyan-400/40"
+              className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 border-line bg-elevated px-3.5 py-2 font-mono text-xs font-bold uppercase text-ink hover:border-[var(--tn-blue)]"
             >
               <Github className="h-3.5 w-3.5" />
               <span>View Source</span>
@@ -103,18 +104,20 @@ export default function ProjectDetailPage() {
         </header>
 
         {/* Vercel Deployment Showcase Frame */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface shadow-xl">
-          <div className="flex items-center justify-between border-b border-line bg-elevated px-4 py-2.5">
+        <div className="nb-card mt-8 overflow-hidden">
+          <div className="flex items-center justify-between border-b-2 border-line bg-elevated px-4 py-2.5">
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+              <span className="h-2.5 w-2.5 bg-rose-500" />
+              <span className="h-2.5 w-2.5 bg-amber-400" />
+              <span className="h-2.5 w-2.5 bg-emerald-500" />
             </div>
-            <div className="flex items-center gap-1.5 rounded-md border border-line bg-canvas px-3 py-0.5 font-mono text-xs text-muted">
+            <div className="flex items-center gap-1.5 border border-line bg-surface px-3 py-0.5 font-mono text-xs text-muted">
               <Triangle className="h-2.5 w-2.5 fill-current text-ink" />
               <span>{liveUrl || project.vercelHost}</span>
             </div>
-            <span className="font-mono text-[11px] text-emerald-400">● Ready</span>
+            <span className="font-mono text-[11px] font-bold" style={{ color: 'var(--tn-green)' }}>
+              ● READY
+            </span>
           </div>
 
           <div className="aspect-[16/10] w-full bg-zinc-950">
@@ -145,20 +148,20 @@ export default function ProjectDetailPage() {
 
         {/* Case Study Sections */}
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-surface p-6">
+          <div className="nb-card-sm p-6">
             <h2 className="font-heading text-lg font-bold text-ink">Problem Statement</h2>
             <p className="mt-2.5 text-sm leading-relaxed text-muted">
               {project.caseStudy.problem}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-surface p-6">
+          <div className="nb-card-sm p-6">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-accent" />
+              <Users className="h-4 w-4" style={{ color: 'var(--tn-blue)' }} />
               <h2 className="font-heading text-lg font-bold text-ink">Target Users &amp; Role</h2>
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-muted">{project.caseStudy.users}</p>
-            <p className="mt-3 rounded-lg border border-line bg-elevated px-3 py-2 font-mono text-xs text-ink">
+            <p className="mt-3 border border-line bg-elevated px-3 py-2 font-mono text-xs text-ink">
               {project.caseStudy.myRole}
             </p>
           </div>
@@ -169,20 +172,23 @@ export default function ProjectDetailPage() {
 
         {/* Key Features & Hardest Challenge */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-surface p-6">
+          <div className="nb-card-sm p-6">
             <h2 className="font-heading text-lg font-bold text-ink">Key Engineering Features</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               {project.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    style={{ color: 'var(--tn-green)' }}
+                  />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-amber-500/30 bg-surface p-6">
-            <div className="flex items-center gap-2 text-amber-400">
+          <div className="nb-card-sm p-6" style={{ borderColor: 'var(--tn-yellow)' }}>
+            <div className="flex items-center gap-2" style={{ color: 'var(--tn-yellow)' }}>
               <ShieldAlert className="h-5 w-5" />
               <h2 className="font-heading text-lg font-bold text-ink">
                 Hardest Challenge &amp; Solution
@@ -197,27 +203,31 @@ export default function ProjectDetailPage() {
 
         {/* Results & Next Improvements */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-surface p-6">
+          <div className="nb-card-sm p-6">
             <h2 className="font-heading text-lg font-bold text-ink">Results &amp; Impact</h2>
             <ul className="mt-3 space-y-2 text-sm text-muted">
               {project.caseStudy.results.map((r) => (
                 <li key={r} className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                  <span className="font-mono font-bold" style={{ color: 'var(--tn-green)' }}>
+                    →
+                  </span>
                   <span>{r}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-line bg-surface p-6">
+          <div className="nb-card-sm p-6">
             <div className="flex items-center gap-2">
-              <Lightbulb className="h-4 w-4 text-accent" />
+              <Lightbulb className="h-4 w-4" style={{ color: 'var(--tn-blue)' }} />
               <h2 className="font-heading text-lg font-bold text-ink">What I&apos;d Improve Next</h2>
             </div>
             <ul className="mt-3 space-y-2 text-sm text-muted">
               {project.caseStudy.improvements.map((imp) => (
                 <li key={imp} className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                  <span className="font-mono font-bold" style={{ color: 'var(--tn-blue)' }}>
+                    →
+                  </span>
                   <span>{imp}</span>
                 </li>
               ))}
@@ -226,14 +236,15 @@ export default function ProjectDetailPage() {
         </div>
 
         {/* Next Project Footer */}
-        <div className="mt-12 flex items-center justify-between rounded-2xl border border-line bg-surface p-6">
+        <div className="nb-card-sm mt-12 flex items-center justify-between p-6">
           <div>
             <p className="font-mono text-xs text-subtle">Next Case Study</p>
             <p className="mt-1 font-heading text-xl font-bold text-ink">{nextProject.name}</p>
           </div>
           <Link
             to={`/projects/${nextProject.slug}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-cyan-400"
+            className="nb-shadow-sm inline-flex items-center gap-2 border-2 px-4 py-2.5 font-mono text-xs font-bold uppercase text-black"
+            style={{ borderColor: 'var(--tn-blue)', backgroundColor: 'var(--tn-blue)' }}
           >
             <span>Explore</span>
             <ArrowRight className="h-4 w-4" />

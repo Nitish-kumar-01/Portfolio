@@ -94,7 +94,7 @@ export default function DeveloperTerminal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-cyan-500/35 bg-zinc-950 text-zinc-100 shadow-2xl"
+        className="nb-card w-full max-w-2xl overflow-hidden bg-zinc-950 text-zinc-100"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/10 bg-zinc-900 px-4 py-2.5">
