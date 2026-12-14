@@ -492,7 +492,8 @@ export default function IdeWorkspace({
                 {projectsToRender.map((project) => {
                   const liveUrl = project.links?.live;
                   const githubUrl = project.links?.github || portfolio.identity.links.github;
-                  const showLiveFrame = Boolean(liveUrl && livePreviewSlugs[project.slug]);
+                  const canEmbed = Boolean(liveUrl && project.embeddable !== false);
+                  const showLiveFrame = Boolean(canEmbed && livePreviewSlugs[project.slug]);
                   const isExpanded = Boolean(expandedDetails[project.slug]);
 
                   return (
@@ -517,7 +518,7 @@ export default function IdeWorkspace({
                           />
                         )}
 
-                        {liveUrl && (
+                        {canEmbed && (
                           <button
                             type="button"
                             onClick={() =>

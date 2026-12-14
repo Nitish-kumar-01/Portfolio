@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Github,
+  Globe,
   Lightbulb,
   ShieldAlert,
   Triangle,
@@ -18,11 +19,13 @@ import NotFoundPage from './NotFoundPage';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
+  const [showLiveIframe, setShowLiveIframe] = useState(false);
   const projectIndex = portfolio.projects.findIndex((p) => p.slug === slug);
   const project = portfolio.projects[projectIndex];
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setShowLiveIframe(false);
     if (project) {
       document.title = `${project.name} — Case Study | Nitish Kumar`;
     }
@@ -33,6 +36,7 @@ export default function ProjectDetailPage() {
   const nextProject = portfolio.projects[(projectIndex + 1) % portfolio.projects.length];
   const githubUrl = project.links?.github || portfolio.identity.links.github;
   const liveUrl = project.links?.live;
+  const canEmbed = Boolean(liveUrl && project.embeddable !== false);
 
   return (
     <main id="main-content" className="py-12 sm:py-16">
@@ -120,10 +124,10 @@ export default function ProjectDetailPage() {
             </span>
           </div>
 
-          <div className="aspect-[16/9] w-full bg-[#0a0b10]">
-            {liveUrl ? (
+          <div className="relative aspect-[16/9] w-full bg-[#0a0b10]">
+            {canEmbed && showLiveIframe ? (
               <iframe
-                title={`${project.name} Vercel Live Preview`}
+                title={`${project.name} Live Preview`}
                 src={liveUrl}
                 className="h-full w-full border-0 bg-white"
               />
@@ -136,6 +140,33 @@ export default function ProjectDetailPage() {
                 className="h-full w-full object-cover"
               />
             )}
+
+            <div className="absolute bottom-3 right-3 flex items-center gap-2">
+              {canEmbed && (
+                <button
+                  type="button"
+                  onClick={() => setShowLiveIframe((v) => !v)}
+                  className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 border-[var(--tn-blue)] bg-surface/95 px-3 py-1.5 font-mono text-xs font-bold uppercase"
+                  style={{ color: 'var(--tn-blue)' }}
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>{showLiveIframe ? 'Show Cover' : 'Interactive Live View'}</span>
+                </button>
+              )}
+
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 px-3 py-1.5 font-mono text-xs font-bold uppercase text-black"
+                  style={{ borderColor: 'var(--tn-green)', backgroundColor: 'var(--tn-green)' }}
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Open Live App</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
