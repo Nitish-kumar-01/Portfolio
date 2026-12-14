@@ -70,62 +70,6 @@
   ],
   "projects": [
     {
-      "slug": "shopforge",
-      "name": "ShopForge",
-      "formerName": "CartNest",
-      "category": "Full-Stack / MERN",
-      "subtitle": "Full-Stack E-Commerce Platform",
-      "year": "2026",
-      "featured": true,
-      "vercelHost": "cart-nest-steel.vercel.app",
-      "previewImage": "/previews/shopforge-cover.jpg",
-      "oneLiner": "Production-grade MERN e-commerce platform with Razorpay HMAC verification, atomic stock locks, zero-trust validation, and 417 automated tests.",
-      "tech": [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Razorpay",
-        "Tailwind CSS",
-        "JWT",
-        "Multer",
-        "ImageKit",
-        "bcrypt"
-      ],
-      "links": {
-        "github": "https://github.com/Nitish-kumar-01/CartNest",
-        "live": "https://cart-nest-steel.vercel.app"
-      },
-      "highlights": [
-        "Built product catalog, cart, order management, and Razorpay checkout secured with HMAC signature verification.",
-        "Hardened APIs with JWT, RBAC, rate limiting, bcrypt hashing, and NoSQL injection sanitization (417 CI tests passing).",
-        "Designed indexed MongoDB schemas for fast product search and prevented overselling via atomic stock updates.",
-        "Integrated Multer + ImageKit cloud uploads and role-based React.js protected routes for customer and admin flows."
-      ],
-      "caseStudy": {
-        "problem": "E-commerce apps often break under concurrent checkouts (overselling stock) or expose unverified payment callbacks and unvalidated API payloads.",
-        "users": "Shoppers browsing and purchasing products seamlessly, plus Store Admins managing inventory, orders, and media uploads.",
-        "myRole": "Solo Full-Stack Engineer — architected MongoDB schemas, hardened Express REST APIs, integrated Razorpay & ImageKit, and built the responsive React/Tailwind UI.",
-        "architecture": [
-          { "node": "React + Tailwind", "detail": "Protected customer/admin routes & responsive storefront" },
-          { "node": "Express Security Layer", "detail": "JWT + RBAC + Rate Limiter + NoSQL Sanitizer" },
-          { "node": "MongoDB + Indexes", "detail": "Text-indexed catalog & atomic $inc stock locks" },
-          { "node": "Razorpay & ImageKit", "detail": "HMAC-SHA256 payment check & Multer CDN uploads" }
-        ],
-        "hardestChallenge": "Preventing inventory overselling when multiple users attempt to purchase the last unit simultaneously while verifying Razorpay payment authenticity.",
-        "solution": "Used conditional atomic MongoDB updates (stock >= qty) before order confirmation and server-side Razorpay HMAC-SHA256 signature verification prior to marking payments settled.",
-        "results": [
-          "417 automated backend & integration tests passing in GitHub Actions CI.",
-          "Eliminated race-condition overselling via atomic database operations.",
-          "Live deployment running on Vercel with MongoDB Atlas."
-        ],
-        "improvements": [
-          "Add Redis caching for hot catalog queries and flash-sale inventory counters.",
-          "Add automated end-to-end Playwright checkout tests and webhook retry queues."
-        ]
-      }
-    },
-    {
       "slug": "chatvista",
       "name": "ChatVista",
       "category": "Real-Time",
@@ -176,6 +120,62 @@
         "improvements": [
           "Integrate Redis Pub/Sub adapter to scale Socket.IO horizontally across multiple server instances.",
           "Add message read receipts, emoji reactions, and optimistic offline send queue."
+        ]
+      }
+    },
+    {
+      "slug": "shopforge",
+      "name": "ShopForge (CartNest)",
+      "formerName": "CartNest",
+      "category": "Full-Stack / MERN",
+      "subtitle": "Full-Stack E-Commerce Platform",
+      "year": "2026",
+      "featured": true,
+      "vercelHost": "cart-nest-steel.vercel.app",
+      "previewImage": "/previews/shopforge-cover.jpg",
+      "oneLiner": "Production-grade MERN e-commerce platform with Razorpay HMAC verification, atomic stock locks, zero-trust validation, and 417 automated tests.",
+      "tech": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Razorpay",
+        "Tailwind CSS",
+        "JWT",
+        "Multer",
+        "ImageKit",
+        "bcrypt"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/CartNest",
+        "live": "https://cart-nest-steel.vercel.app"
+      },
+      "highlights": [
+        "Built product catalog, cart, order management, and Razorpay checkout secured with HMAC signature verification.",
+        "Hardened APIs with JWT, RBAC, rate limiting, bcrypt hashing, and NoSQL injection sanitization (417 CI tests passing).",
+        "Designed indexed MongoDB schemas for fast product search and prevented overselling via atomic stock updates.",
+        "Integrated Multer + ImageKit cloud uploads and role-based React.js protected routes for customer and admin flows."
+      ],
+      "caseStudy": {
+        "problem": "E-commerce apps often break under concurrent checkouts (overselling stock) or expose unverified payment callbacks and unvalidated API payloads.",
+        "users": "Shoppers browsing and purchasing products seamlessly, plus Store Admins managing inventory, orders, and media uploads.",
+        "myRole": "Solo Full-Stack Engineer — architected MongoDB schemas, hardened Express REST APIs, integrated Razorpay & ImageKit, and built the responsive React/Tailwind UI.",
+        "architecture": [
+          { "node": "React + Tailwind", "detail": "Protected customer/admin routes & responsive storefront" },
+          { "node": "Express Security Layer", "detail": "JWT + RBAC + Rate Limiter + NoSQL Sanitizer" },
+          { "node": "MongoDB + Indexes", "detail": "Text-indexed catalog & atomic $inc stock locks" },
+          { "node": "Razorpay & ImageKit", "detail": "HMAC-SHA256 payment check & Multer CDN uploads" }
+        ],
+        "hardestChallenge": "Preventing inventory overselling when multiple users attempt to purchase the last unit simultaneously while verifying Razorpay payment authenticity.",
+        "solution": "Used conditional atomic MongoDB updates (stock >= qty) before order confirmation and server-side Razorpay HMAC-SHA256 signature verification prior to marking payments settled.",
+        "results": [
+          "417 automated backend & integration tests passing in GitHub Actions CI.",
+          "Eliminated race-condition overselling via atomic database operations.",
+          "Live deployment running on Vercel with MongoDB Atlas."
+        ],
+        "improvements": [
+          "Add Redis caching for hot catalog queries and flash-sale inventory counters.",
+          "Add automated end-to-end Playwright checkout tests and webhook retry queues."
         ]
       }
     },
@@ -231,8 +231,56 @@
       }
     },
     {
+      "slug": "path-finder",
+      "name": "Path-Finder",
+      "category": "Systems / C++",
+      "subtitle": "Graph Algorithm Visualizer",
+      "year": "2025",
+      "featured": false,
+      "vercelHost": "pathfinder-iota-roan.vercel.app",
+      "previewImage": "/previews/pathfinder-cover.jpg",
+      "oneLiner": "Interactive grid visualizer demonstrating step-by-step pathfinding across A*, Dijkstra's, Best-First Search, BFS, and DFS with adjustable speed controls.",
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "A*",
+        "Dijkstra",
+        "BFS & DFS"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/Path-Finder",
+        "live": "https://pathfinder-iota-roan.vercel.app"
+      },
+      "highlights": [
+        "Visualizes A*, Dijkstra's, Best-First Search, Breadth-First Search (BFS), and Depth-First Search (DFS) step by step on an interactive grid.",
+        "Supports 4 visualization speeds (Super Fast, Fast, Medium, Slow), obstacle walls, and graph reset.",
+        "Demonstrates clean traversal state separation and animated shortest-path backtracking."
+      ],
+      "caseStudy": {
+        "problem": "Students learning graph algorithms struggle to build intuition for how uninformed (BFS/DFS) vs. heuristic/weighted (Dijkstra, Best-First, A*) algorithms explore grids.",
+        "users": "DSA learners and developers exploring shortest-path graph algorithms visually.",
+        "myRole": "Developer — implemented grid state management, wall placement, 5 graph solvers, speed controls, and animated backtracking.",
+        "architecture": [
+          { "node": "Interactive 2D Grid", "detail": "Start/end nodes, obstacle walls, speed selector & reset" },
+          { "node": "5 Graph Solvers", "detail": "A*, Dijkstra, Best-First Search, BFS, and DFS" },
+          { "node": "Frame Scheduler", "detail": "Ordered visited-node playback before final shortest path" }
+        ],
+        "hardestChallenge": "Decoupling synchronous algorithm execution from smooth step-by-step visual playback across multiple speed presets.",
+        "solution": "Recorded visited nodes and parent pointers in order during traversal, then animated the replay queue at configurable frame intervals before highlighting the optimal path.",
+        "results": [
+          "Side-by-side visual comparison of A*, Dijkstra, Best-First Search, BFS, and DFS.",
+          "Live web application deployed on Vercel at pathfinder-iota-roan.vercel.app."
+        ],
+        "improvements": [
+          "Add recursive division & randomized Prim's maze generators.",
+          "Add diagonal movement and weighted terrain cells."
+        ]
+      }
+    },
+    {
       "slug": "airquality-lstm",
-      "name": "AirQuality LSTM",
+      "name": "AirQuality LSTM (PM2.5 & PM10)",
       "category": "ML / Python",
       "subtitle": "PM2.5 & PM10 Forecasting Platform",
       "year": "2026",
@@ -324,54 +372,6 @@
         "improvements": [
           "Connect live UTM registration webhooks for real-time funnel updates.",
           "Add cohort retention tracking across returning attendees."
-        ]
-      }
-    },
-    {
-      "slug": "path-finder",
-      "name": "Path-Finder",
-      "category": "Systems / C++",
-      "subtitle": "Graph Algorithm Visualizer",
-      "year": "2025",
-      "featured": false,
-      "vercelHost": "pathfinder-iota-roan.vercel.app",
-      "previewImage": "/previews/pathfinder-cover.jpg",
-      "oneLiner": "Interactive grid visualizer demonstrating step-by-step pathfinding across A*, Dijkstra's, Best-First Search, BFS, and DFS with adjustable speed controls.",
-      "tech": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "A*",
-        "Dijkstra",
-        "BFS & DFS"
-      ],
-      "links": {
-        "github": "https://github.com/Nitish-kumar-01/Path-Finder",
-        "live": "https://pathfinder-iota-roan.vercel.app"
-      },
-      "highlights": [
-        "Visualizes A*, Dijkstra's, Best-First Search, Breadth-First Search (BFS), and Depth-First Search (DFS) step by step on an interactive grid.",
-        "Supports 4 visualization speeds (Super Fast, Fast, Medium, Slow), obstacle walls, and graph reset.",
-        "Demonstrates clean traversal state separation and animated shortest-path backtracking."
-      ],
-      "caseStudy": {
-        "problem": "Students learning graph algorithms struggle to build intuition for how uninformed (BFS/DFS) vs. heuristic/weighted (Dijkstra, Best-First, A*) algorithms explore grids.",
-        "users": "DSA learners and developers exploring shortest-path graph algorithms visually.",
-        "myRole": "Developer — implemented grid state management, wall placement, 5 graph solvers, speed controls, and animated backtracking.",
-        "architecture": [
-          { "node": "Interactive 2D Grid", "detail": "Start/end nodes, obstacle walls, speed selector & reset" },
-          { "node": "5 Graph Solvers", "detail": "A*, Dijkstra, Best-First Search, BFS, and DFS" },
-          { "node": "Frame Scheduler", "detail": "Ordered visited-node playback before final shortest path" }
-        ],
-        "hardestChallenge": "Decoupling synchronous algorithm execution from smooth step-by-step visual playback across multiple speed presets.",
-        "solution": "Recorded visited nodes and parent pointers in order during traversal, then animated the replay queue at configurable frame intervals before highlighting the optimal path.",
-        "results": [
-          "Side-by-side visual comparison of A*, Dijkstra, Best-First Search, BFS, and DFS.",
-          "Live web application deployed on Vercel at pathfinder-iota-roan.vercel.app."
-        ],
-        "improvements": [
-          "Add recursive division & randomized Prim's maze generators.",
-          "Add diagonal movement and weighted terrain cells."
         ]
       }
     }

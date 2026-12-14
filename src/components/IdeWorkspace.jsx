@@ -288,13 +288,15 @@ export default function IdeWorkspace({
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   {projectsToRender.map((p) => (
-                    <Link
+                    <div
                       key={p.slug}
-                      to={`/projects/${p.slug}`}
-                      onClick={() => trackEvent('case_study_open', { project: p.slug })}
                       className="nb-card-sm nb-card-hover flex flex-col overflow-hidden"
                     >
-                      <div className="aspect-[16/9] w-full overflow-hidden border-b-2 border-line bg-[#0a0b10]">
+                      <Link
+                        to={`/projects/${p.slug}`}
+                        onClick={() => trackEvent('case_study_open', { project: p.slug })}
+                        className="aspect-[16/9] w-full overflow-hidden border-b-2 border-line bg-[#0a0b10]"
+                      >
                         <img
                           src={p.previewImage}
                           alt={`${p.name} showcase`}
@@ -303,13 +305,17 @@ export default function IdeWorkspace({
                           loading="lazy"
                           className="h-full w-full object-cover"
                         />
-                      </div>
+                      </Link>
                       <div className="flex flex-1 flex-col justify-between p-4">
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-heading text-sm font-bold text-ink">
+                            <Link
+                              to={`/projects/${p.slug}`}
+                              onClick={() => trackEvent('case_study_open', { project: p.slug })}
+                              className="font-heading text-sm font-bold text-ink hover:underline"
+                            >
                               {p.name} — {p.subtitle}
-                            </h3>
+                            </Link>
                             <span className="shrink-0 font-mono text-[10px] text-subtle">
                               {p.year}
                             </span>
@@ -318,6 +324,7 @@ export default function IdeWorkspace({
                             {p.oneLiner}
                           </p>
                         </div>
+
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {p.tech.slice(0, 4).map((t) => (
                             <span
@@ -329,8 +336,49 @@ export default function IdeWorkspace({
                             </span>
                           ))}
                         </div>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-2.5 font-mono text-[11px]">
+                          {p.links?.live && (
+                            <a
+                              href={p.links.live}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={() =>
+                                trackEvent('project_live_click', { project: p.slug })
+                              }
+                              className="inline-flex items-center gap-1 font-bold hover:underline"
+                              style={{ color: 'var(--tn-blue)' }}
+                            >
+                              <ArrowUpRight className="h-3 w-3" />
+                              <span>Live</span>
+                            </a>
+                          )}
+                          {p.links?.github && (
+                            <a
+                              href={p.links.github}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={() =>
+                                trackEvent('project_code_click', { project: p.slug })
+                              }
+                              className="inline-flex items-center gap-1 font-bold hover:underline"
+                              style={{ color: 'var(--tn-green)' }}
+                            >
+                              <ArrowUpRight className="h-3 w-3" />
+                              <span>GitHub</span>
+                            </a>
+                          )}
+                          <Link
+                            to={`/projects/${p.slug}`}
+                            onClick={() => trackEvent('case_study_open', { project: p.slug })}
+                            className="ml-auto font-bold hover:underline"
+                            style={{ color: 'var(--tn-purple)' }}
+                          >
+                            Case Study →
+                          </Link>
+                        </div>
                       </div>
-                    </Link>
+                    </div>
                   ))}
                 </div>
               </section>
