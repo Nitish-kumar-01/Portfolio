@@ -57,24 +57,22 @@ export default function ResumePage() {
           {/* Header */}
           <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div className="flex items-center gap-3.5">
-              {/* IIT (BHU) Crest Seal */}
-              <div
-                aria-hidden="true"
-                className="flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-full border-2 border-[#7A1C24] bg-[#FDF9F9] p-1 text-center"
-              >
-                <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-[#7A1C24]/70 leading-none">
-                  <span className="text-[7px] font-bold tracking-tight text-[#7A1C24]">
-                    IIT (BHU)
-                  </span>
-                  <span className="my-0.5 text-[11px] font-extrabold text-[#7A1C24]">ॐ</span>
-                  <span className="text-[6px] font-semibold tracking-wider text-[#7A1C24]">
-                    VARANASI
-                  </span>
-                </div>
-              </div>
+              {/* Official IIT (BHU) Varanasi Logo */}
+              <img
+                src="/BHU.png"
+                alt="Indian Institute of Technology (BHU) Varanasi Logo"
+                width={76}
+                height={76}
+                className="h-[76px] w-[76px] shrink-0 object-contain"
+              />
 
               <div className="leading-[1.28]">
-                <h1 className="text-[23px] font-bold tracking-tight text-black">Nitish Kumar</h1>
+                <h1
+                  style={{ fontFamily: 'inherit' }}
+                  className="text-[23px] font-bold tracking-tight text-black"
+                >
+                  Nitish Kumar
+                </h1>
                 <p className="text-[13px] text-black">Bachelor of Technology</p>
                 <p className="text-[13px] text-black">in Mining Engineering and Technology</p>
                 <p className="text-[13px] text-black">
@@ -125,7 +123,7 @@ export default function ResumePage() {
           {/* EDUCATION */}
           <section className="mt-2.5">
             <h2
-              style={{ fontVariant: 'small-caps' }}
+              style={{ fontVariant: 'small-caps', fontFamily: 'inherit' }}
               className="border-b border-black pb-0.5 text-[14px] font-bold tracking-wide text-black"
             >
               Education
@@ -179,7 +177,7 @@ export default function ResumePage() {
           {/* EXPERIENCE */}
           <section className="mt-2.5">
             <h2
-              style={{ fontVariant: 'small-caps' }}
+              style={{ fontVariant: 'small-caps', fontFamily: 'inherit' }}
               className="border-b border-black pb-0.5 text-[14px] font-bold tracking-wide text-black"
             >
               Experience
@@ -229,7 +227,7 @@ export default function ResumePage() {
           {/* PROJECTS */}
           <section className="mt-2.5">
             <h2
-              style={{ fontVariant: 'small-caps' }}
+              style={{ fontVariant: 'small-caps', fontFamily: 'inherit' }}
               className="border-b border-black pb-0.5 text-[14px] font-bold tracking-wide text-black"
             >
               Projects
@@ -370,7 +368,7 @@ export default function ResumePage() {
           {/* TECHNICAL SKILLS */}
           <section className="mt-2.5">
             <h2
-              style={{ fontVariant: 'small-caps' }}
+              style={{ fontVariant: 'small-caps', fontFamily: 'inherit' }}
               className="border-b border-black pb-0.5 text-[14px] font-bold tracking-wide text-black"
             >
               Technical Skills
@@ -399,7 +397,7 @@ export default function ResumePage() {
           {/* POSITIONS OF RESPONSIBILITY */}
           <section className="mt-2.5">
             <h2
-              style={{ fontVariant: 'small-caps' }}
+              style={{ fontVariant: 'small-caps', fontFamily: 'inherit' }}
               className="border-b border-black pb-0.5 text-[14px] font-bold tracking-wide text-black"
             >
               Positions of Responsibility
@@ -436,7 +434,7 @@ export default function ResumePage() {
           {/* ACHIEVEMENTS */}
           <section className="mt-2.5">
             <h2
-              style={{ fontVariant: 'small-caps' }}
+              style={{ fontVariant: 'small-caps', fontFamily: 'inherit' }}
               className="border-b border-black pb-0.5 text-[14px] font-bold tracking-wide text-black"
             >
               Achievements
