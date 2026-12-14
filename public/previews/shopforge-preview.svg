@@ -1,67 +1,92 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
-  <rect width="800" height="500" fill="#09090B"/>
+  <rect width="800" height="500" fill="#161821"/>
   <!-- Subtle Grid -->
-  <path d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800" stroke="#FFFFFF" stroke-opacity="0.03"/>
-  <!-- Top Navbar Mock -->
-  <rect x="28" y="24" width="744" height="52" rx="12" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.08"/>
-  <text x="52" y="56" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="18" font-weight="700">ShopForge</text>
-  <rect x="175" y="36" width="270" height="28" rx="8" fill="#18181D" stroke="#FFFFFF" stroke-opacity="0.07"/>
-  <text x="190" y="55" fill="#71717A" font-family="ui-monospace, monospace" font-size="12">Search indexed catalog...</text>
-  <rect x="570" y="36" width="84" height="28" rx="8" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.4"/>
-  <text x="586" y="55" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="12" font-weight="600">RBAC: Admin</text>
-  <rect x="668" y="36" width="84" height="28" rx="8" fill="#10B981" fill-opacity="0.16"/>
-  <text x="684" y="55" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="600">Cart (3)</text>
+  <path d="M0 100H800M0 200H800M0 300H800M0 400H800M200 0V500M400 0V500M600 0V500" stroke="#7AA2F7" stroke-opacity="0.05"/>
 
-  <!-- Product Grid (Left) -->
-  <g>
-    <rect x="28" y="96" width="224" height="176" rx="14" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <rect x="44" y="112" width="192" height="84" rx="10" fill="#1E293B"/>
-    <circle cx="140" cy="154" r="24" fill="#22D3EE" fill-opacity="0.2" stroke="#22D3EE" stroke-opacity="0.6"/>
-    <text x="44" y="220" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Mechanical Keychron K2</text>
-    <text x="44" y="242" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="13" font-weight="700">₹7,499</text>
-    <rect x="150" y="226" width="86" height="24" rx="6" fill="#10B981" fill-opacity="0.15"/>
-    <text x="160" y="242" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">Stock: 14</text>
+  <!-- Top Navbar -->
+  <rect x="24" y="20" width="752" height="48" fill="#1B1D26" stroke="#3C425D" stroke-width="2"/>
+  <text x="44" y="50" fill="#CDD6F4" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800">ShopForge</text>
 
-    <rect x="268" y="96" width="224" height="176" rx="14" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <rect x="284" y="112" width="192" height="84" rx="10" fill="#1F2937"/>
-    <rect x="356" y="130" width="48" height="48" rx="10" fill="#A855F7" fill-opacity="0.22" stroke="#A855F7" stroke-opacity="0.6"/>
-    <text x="284" y="220" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Studio Monitor DAC</text>
-    <text x="284" y="242" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="13" font-weight="700">₹12,999</text>
-    <rect x="390" y="226" width="86" height="24" rx="6" fill="#10B981" fill-opacity="0.15"/>
-    <text x="400" y="242" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">Atomic OK</text>
+  <rect x="156" y="30" width="296" height="28" fill="#161821" stroke="#3C425D" stroke-width="1.5"/>
+  <text x="170" y="48" fill="#656E91" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Search indexed catalog...</text>
+
+  <rect x="480" y="30" width="144" height="28" fill="#7AA2F7" fill-opacity="0.14" stroke="#7AA2F7" stroke-width="1.5"/>
+  <text x="552" y="48" text-anchor="middle" fill="#7AA2F7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">RBAC: Admin</text>
+
+  <rect x="638" y="30" width="118" height="28" fill="#9ECE6A" fill-opacity="0.15" stroke="#9ECE6A" stroke-width="1.5"/>
+  <text x="697" y="48" text-anchor="middle" fill="#9ECE6A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">Cart (3)</text>
+
+  <!-- Product Card 1 -->
+  <rect x="24" y="84" width="218" height="190" fill="#1B1D26" stroke="#3C425D" stroke-width="2"/>
+  <rect x="38" y="98" width="190" height="92" fill="#20222D" stroke="#3C425D" stroke-width="1.5"/>
+  <!-- Mechanical Keyboard Graphic -->
+  <rect x="73" y="122" width="120" height="44" fill="#161821" stroke="#7AA2F7" stroke-width="1.8"/>
+  <g fill="#7AA2F7" fill-opacity="0.55">
+    <rect x="81" y="130" width="14" height="10"/>
+    <rect x="99" y="130" width="14" height="10"/>
+    <rect x="117" y="130" width="14" height="10"/>
+    <rect x="135" y="130" width="14" height="10"/>
+    <rect x="153" y="130" width="14" height="10"/>
+    <rect x="171" y="130" width="14" height="10"/>
+    <rect x="81" y="146" width="22" height="10"/>
+    <rect x="107" y="146" width="52" height="10" fill="#7DCFFF" fill-opacity="0.75"/>
+    <rect x="163" y="146" width="22" height="10"/>
   </g>
+  <text x="38" y="216" fill="#CDD6F4" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Mechanical Keychron K2</text>
+  <text x="38" y="248" fill="#7AA2F7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">₹7,499</text>
+  <rect x="136" y="230" width="92" height="26" fill="#9ECE6A" fill-opacity="0.14" stroke="#9ECE6A" stroke-width="1.5"/>
+  <text x="182" y="247" text-anchor="middle" fill="#9ECE6A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">Stock: 14</text>
 
-  <!-- Razorpay HMAC Verification Panel (Right) -->
-  <rect x="512" y="96" width="260" height="376" rx="14" fill="#141418" stroke="#22D3EE" stroke-opacity="0.3"/>
-  <text x="534" y="130" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Checkout &amp; Security</text>
-  <rect x="534" y="150" width="216" height="62" rx="10" fill="#18181D" stroke="#FFFFFF" stroke-opacity="0.06"/>
-  <text x="548" y="175" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">RAZORPAY HMAC-SHA256</text>
-  <text x="548" y="196" fill="#10B981" font-family="ui-monospace, monospace" font-size="12" font-weight="600">✓ Signature Verified</text>
+  <!-- Product Card 2 -->
+  <rect x="258" y="84" width="218" height="190" fill="#1B1D26" stroke="#3C425D" stroke-width="2"/>
+  <rect x="272" y="98" width="190" height="92" fill="#20222D" stroke="#3C425D" stroke-width="1.5"/>
+  <!-- Audio DAC Graphic -->
+  <rect x="315" y="122" width="104" height="44" fill="#161821" stroke="#BB9AF7" stroke-width="1.8"/>
+  <circle cx="347" cy="144" r="13" fill="#BB9AF7" fill-opacity="0.2" stroke="#BB9AF7" stroke-width="1.8"/>
+  <circle cx="347" cy="144" r="4" fill="#BB9AF7"/>
+  <rect x="372" y="135" width="34" height="5" fill="#7DCFFF"/>
+  <rect x="372" y="147" width="24" height="5" fill="#9ECE6A"/>
+  <text x="272" y="216" fill="#CDD6F4" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Studio Monitor DAC</text>
+  <text x="272" y="248" fill="#7AA2F7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">₹12,999</text>
+  <rect x="370" y="230" width="92" height="26" fill="#9ECE6A" fill-opacity="0.14" stroke="#9ECE6A" stroke-width="1.5"/>
+  <text x="416" y="247" text-anchor="middle" fill="#9ECE6A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">Atomic OK</text>
 
-  <rect x="534" y="226" width="216" height="62" rx="10" fill="#18181D" stroke="#FFFFFF" stroke-opacity="0.06"/>
-  <text x="548" y="251" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">MONGODB ATOMIC LOCK</text>
-  <text x="548" y="272" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="12">$inc: { stock: -1 } ($gte: 1)</text>
+  <!-- Bottom Pipeline Card -->
+  <rect x="24" y="290" width="452" height="188" fill="#1B1D26" stroke="#3C425D" stroke-width="2"/>
+  <text x="42" y="322" fill="#CDD6F4" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Admin Inventory &amp; ImageKit Pipeline</text>
 
-  <rect x="534" y="302" width="216" height="82" rx="10" fill="#18181D" stroke="#FFFFFF" stroke-opacity="0.06"/>
-  <text x="548" y="326" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">API HARDENING</text>
-  <text x="548" y="346" fill="#E4E4E7" font-family="ui-monospace, monospace" font-size="11">• JWT + bcrypt</text>
-  <text x="548" y="364" fill="#E4E4E7" font-family="ui-monospace, monospace" font-size="11">• Rate Limit + Sanitize</text>
+  <rect x="42" y="338" width="416" height="40" fill="#161821" stroke="#3C425D" stroke-width="1.5"/>
+  <text x="250" y="362" text-anchor="middle" fill="#A6ADC8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">POST /api/products → Multer → ImageKit → 201</text>
 
-  <rect x="534" y="404" width="216" height="44" rx="10" fill="#22D3EE"/>
-  <text x="576" y="431" fill="#09090B" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Order Confirmed · ₹20,498</text>
+  <rect x="42" y="394" width="132" height="64" fill="#9ECE6A" fill-opacity="0.1" stroke="#9ECE6A" stroke-width="1.5"/>
+  <text x="108" y="418" text-anchor="middle" fill="#9ECE6A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600">Oversell Guard</text>
+  <text x="108" y="442" text-anchor="middle" fill="#CDD6F4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">0 Race Errors</text>
 
-  <!-- Bottom Metrics Strip -->
-  <rect x="28" y="292" width="464" height="180" rx="14" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.08"/>
-  <text x="50" y="326" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Admin Inventory &amp; ImageKit Pipeline</text>
-  <rect x="50" y="346" width="420" height="44" rx="8" fill="#18181D"/>
-  <text x="66" y="373" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">POST /api/v1/products → Multer → ImageKit CDN → 201 Created</text>
-  <rect x="50" y="404" width="132" height="46" rx="8" fill="#10B981" fill-opacity="0.12"/>
-  <text x="64" y="424" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">Oversell Guard</text>
-  <text x="64" y="440" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="13" font-weight="700">0 Race Errors</text>
-  <rect x="194" y="404" width="132" height="46" rx="8" fill="#22D3EE" fill-opacity="0.12"/>
-  <text x="208" y="424" fill="#22D3EE" font-family="ui-monospace, monospace" font-size="11">Indexed Search</text>
-  <text x="208" y="440" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Mongo TextIdx</text>
-  <rect x="338" y="404" width="132" height="46" rx="8" fill="#18181D" stroke="#FFFFFF" stroke-opacity="0.08"/>
-  <text x="352" y="424" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">Auth Flow</text>
-  <text x="352" y="440" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Customer/Admin</text>
+  <rect x="184" y="394" width="132" height="64" fill="#7AA2F7" fill-opacity="0.1" stroke="#7AA2F7" stroke-width="1.5"/>
+  <text x="250" y="418" text-anchor="middle" fill="#7AA2F7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600">Indexed Search</text>
+  <text x="250" y="442" text-anchor="middle" fill="#CDD6F4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">Text Index</text>
+
+  <rect x="326" y="394" width="132" height="64" fill="#BB9AF7" fill-opacity="0.1" stroke="#BB9AF7" stroke-width="1.5"/>
+  <text x="392" y="418" text-anchor="middle" fill="#BB9AF7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600">Auth Flow</text>
+  <text x="392" y="442" text-anchor="middle" fill="#CDD6F4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">User + Admin</text>
+
+  <!-- Right Panel: Checkout & Security -->
+  <rect x="492" y="84" width="284" height="394" fill="#1B1D26" stroke="#7AA2F7" stroke-width="2"/>
+  <text x="512" y="116" fill="#CDD6F4" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800">Checkout &amp; Security</text>
+
+  <rect x="512" y="134" width="244" height="64" fill="#161821" stroke="#3C425D" stroke-width="1.5"/>
+  <text x="526" y="157" fill="#8C96B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="600">RAZORPAY HMAC-SHA256</text>
+  <text x="526" y="180" fill="#9ECE6A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">✓ Signature Verified</text>
+
+  <rect x="512" y="210" width="244" height="64" fill="#161821" stroke="#3C425D" stroke-width="1.5"/>
+  <text x="526" y="233" fill="#8C96B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="600">MONGODB ATOMIC LOCK</text>
+  <text x="526" y="256" fill="#7DCFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">$inc: { stock: -1 } ($gte: 1)</text>
+
+  <rect x="512" y="286" width="244" height="86" fill="#161821" stroke="#3C425D" stroke-width="1.5"/>
+  <text x="526" y="309" fill="#8C96B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="600">API HARDENING</text>
+  <text x="526" y="332" fill="#CDD6F4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">• JWT + RBAC + bcrypt</text>
+  <text x="526" y="352" fill="#CDD6F4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">• Rate Limit + Sanitize</text>
+
+  <rect x="512" y="392" width="244" height="46" fill="#7AA2F7"/>
+  <text x="634" y="420" text-anchor="middle" fill="#090B10" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800">Order Confirmed · ₹20,498</text>
 </svg>

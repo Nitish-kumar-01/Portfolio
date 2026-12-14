@@ -369,7 +369,7 @@ export default function IdeWorkspace({
                       </div>
 
                       {/* Preview Viewport */}
-                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b-2 border-line bg-zinc-950">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-line bg-[#161821]">
                         {showLiveFrame ? (
                           <iframe
                             title={`${project.name} live preview`}
