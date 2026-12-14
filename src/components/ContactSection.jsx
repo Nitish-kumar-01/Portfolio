@@ -3,7 +3,7 @@ import { Check, Copy, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react'
 import portfolio from '../data/portfolio.json';
 import { getUtmContext, trackEvent } from '../utils/analytics';
 
-export default function ContactSection() {
+export default function ContactSection({ compact = false }) {
   const { identity } = portfolio;
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({
@@ -69,9 +69,9 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
+    <section id="contact" className={compact ? 'p-6' : 'py-16 sm:py-20'}>
+      <div className={compact ? '' : 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'}>
+        <div className={`grid gap-8 ${compact ? 'lg:grid-cols-12' : 'lg:grid-cols-12 gap-10'}`}>
           <div className="lg:col-span-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
               07 / Contact

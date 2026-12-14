@@ -40,7 +40,7 @@ function RatingSparkline({ points, accent }) {
   );
 }
 
-export default function CompetitiveStats() {
+export default function CompetitiveStats({ compact = false }) {
   const [platforms, setPlatforms] = useState(portfolio.competitiveProgramming.platforms);
   const [loading, setLoading] = useState(true);
   const [hasLiveSync, setHasLiveSync] = useState(false);
@@ -69,8 +69,11 @@ export default function CompetitiveStats() {
   }, []);
 
   return (
-    <section id="cp-stats" className="border-b border-line py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="cp-stats"
+      className={compact ? 'p-6' : 'border-b border-line py-16 sm:py-20'}
+    >
+      <div className={compact ? '' : 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'}>
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">

@@ -124,9 +124,9 @@ export default function CommandPalette({ open, onClose, onOpenTerminal }) {
     },
     {
       id: 'theme',
-      label: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
+      label: `Cycle IDE Theme (Current: ${theme})`,
       category: 'Preferences',
-      icon: theme === 'dark' ? Sun : Moon,
+      icon: theme === 'light' ? Moon : Sun,
       run: () => {
         toggleTheme();
         onClose();

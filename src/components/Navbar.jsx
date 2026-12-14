@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Command, FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { Command, FileText, Menu, Palette, X } from 'lucide-react';
 import { useTheme } from '../context/useTheme';
+import { THEMES } from '../context/themeStore';
 
 const NAV_ITEMS = [
   { label: 'About', hash: '#about' },
@@ -13,10 +14,13 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar({ onOpenCommand }) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const currentTheme = THEMES.find((t) => t.id === theme) || THEMES[0];
 
   const handleNavClick = (hash) => {
     setMobileOpen(false);
@@ -33,20 +37,20 @@ export default function Navbar({ onOpenCommand }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-xl print:hidden">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="group flex items-center gap-2.5 font-heading text-lg font-bold tracking-tight text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
+          className="group flex items-center gap-2.5 rounded-lg font-heading text-lg font-bold tracking-tight text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface font-mono text-sm font-semibold text-accent shadow-sm transition group-hover:border-cyan-400/50">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-strong bg-surface font-mono text-sm font-semibold text-accent shadow-sm transition group-hover:border-cyan-400/50">
             NK
           </span>
           <span>Nitish Kumar</span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.hash}
@@ -65,20 +69,58 @@ export default function Navbar({ onOpenCommand }) {
             type="button"
             onClick={onOpenCommand}
             aria-label="Open command palette"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-xs text-muted transition hover:border-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="hidden items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-xs text-muted transition hover:border-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:inline-flex"
           >
             <Command className="h-3.5 w-3.5" />
             <span>K</span>
           </button>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition hover:border-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          {/* Multi-Theme Picker */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setThemeMenuOpen((v) => !v)}
+              aria-label="Choose color theme"
+              aria-expanded={themeMenuOpen}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-xs text-ink transition hover:border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: currentTheme.swatch }}
+              />
+              <span className="hidden sm:inline">{currentTheme.label}</span>
+              <Palette className="h-3.5 w-3.5 text-muted sm:hidden" />
+            </button>
+
+            {themeMenuOpen && (
+              <div
+                onMouseLeave={() => setThemeMenuOpen(false)}
+                className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-strong bg-surface p-1.5 shadow-2xl"
+              >
+                {THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => {
+                      setTheme(t.id);
+                      setThemeMenuOpen(false);
+                    }}
+                    className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left font-mono text-xs transition ${
+                      theme === t.id
+                        ? 'bg-elevated font-semibold text-accent'
+                        : 'text-muted hover:bg-elevated/60 hover:text-ink'
+                    }`}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: t.swatch }}
+                    />
+                    <span>{t.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <Link
             to="/resume"

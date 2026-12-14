@@ -25,15 +25,37 @@
   }
 }
 
-/* Subtle developer grid backdrop */
+/* Subtle developer dot-grid backdrop */
 .bg-grid-pattern {
-  background-image: linear-gradient(to right, rgba(128, 128, 128, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(128, 128, 128, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: radial-gradient(var(--pixel-color) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Smooth Highlights Marquee Animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
 }
