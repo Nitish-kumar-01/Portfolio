@@ -89,7 +89,7 @@ export default function ProfileSidebar({
                 width={64}
                 height={64}
                 onError={() => setAvatarStep(1)}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             )}
             {avatarStep === 1 && (
@@ -99,7 +99,7 @@ export default function ProfileSidebar({
                 width={64}
                 height={64}
                 onError={() => setAvatarStep(2)}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             )}
             {avatarStep === 2 && <span>NK</span>}
