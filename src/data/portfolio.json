@@ -285,7 +285,7 @@
       "subtitle": "PM2.5 & PM10 Forecasting Platform",
       "year": "2026",
       "featured": false,
-      "vercelHost": "forecasting-pm-2-5-and-pm-10.vercel.app",
+      "vercelHost": "korba-aqi-forecast.streamlit.app",
       "previewImage": "/previews/forecasting-cover.jpg",
       "oneLiner": "End-to-end multi-station deep learning air quality forecasting system predicting PM2.5 and PM10 levels for Korba (CECB/CPCB data).",
       "tech": [
@@ -293,33 +293,32 @@
         "PyTorch",
         "LSTM",
         "Streamlit",
-        "Time-Series",
-        "Vercel"
+        "Time-Series"
       ],
       "links": {
         "github": "https://github.com/Nitish-kumar-01/FORECASTING-PM-2.5-AND-PM10",
-        "live": "https://forecasting-pm-2-5-and-pm-10.vercel.app"
+        "live": "https://korba-aqi-forecast.streamlit.app/"
       },
       "highlights": [
         "Trained multi-station PyTorch LSTM sequence models on CECB/CPCB monitoring station data for Korba industrial hub.",
         "Forecasts PM2.5 and PM10 particulate spikes across time horizons with comparative error metrics.",
-        "Published interactive web dashboard deployed on Vercel for real-time station inspection."
+        "Published interactive web dashboard deployed on Streamlit Cloud for real-time station inspection."
       ],
       "caseStudy": {
         "problem": "Coal-mining and power-generation hubs like Korba experience severe particulate spikes that require accurate multi-station forecasting rather than naive single-point averages.",
         "users": "Environmental analysts and researchers monitoring PM2.5 / PM10 trends across monitoring stations.",
-        "myRole": "ML & Web Developer — built data preprocessing pipelines, PyTorch LSTM forecasting models, and the deployed dashboard.",
+        "myRole": "ML & Web Developer — built data preprocessing pipelines, PyTorch LSTM forecasting models, and the deployed Streamlit dashboard.",
         "architecture": [
           { "node": "CECB/CPCB Ingestion", "detail": "Multi-station sensor cleaning & sliding-window sequences" },
           { "node": "PyTorch LSTM Core", "detail": "Multi-variate temporal forecasting for PM2.5 & PM10" },
           { "node": "Evaluation Metrics", "detail": "RMSE / MAE validation against historical baselines" },
-          { "node": "Vercel Web UI", "detail": "Interactive forecast visualization deployed on Vercel" }
+          { "node": "Streamlit Web UI", "detail": "Interactive forecast visualization deployed on Streamlit Cloud" }
         ],
         "hardestChallenge": "Handling missing sensor readings and noisy industrial peaks across stations without degrading multi-step forecast stability.",
         "solution": "Applied station-aware interpolation, normalized sliding time windows, and regularized sequence-to-horizon LSTM layers.",
         "results": [
-          "End-to-end forecasting pipeline from raw CPCB data to live Vercel visualization.",
-          "Deployed live web UI at forecasting-pm-2-5-and-pm-10.vercel.app."
+          "End-to-end forecasting pipeline from raw CPCB data to live Streamlit visualization.",
+          "Deployed live web UI at korba-aqi-forecast.streamlit.app."
         ],
         "improvements": [
           "Incorporate meteorological wind-vector features via attention-based Temporal Fusion Transformers.",

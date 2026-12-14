@@ -222,7 +222,7 @@ export default function IdeWorkspace({
                 >
                   <div className="-mx-3 -mt-3 mb-2 h-1" style={{ background: 'var(--tn-green)' }} />
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                    Vercel Live Apps
+                    Live Deployments
                   </p>
                   <p className="mt-0.5 font-heading text-lg font-bold text-ink">
                     {portfolio.projects.length} Deployed
@@ -480,7 +480,7 @@ export default function IdeWorkspace({
                 <div>
                   <span className="nb-section-label">projects.md · All Deployed &amp; Featured Work</span>
                   <h2 className="mt-1 font-heading text-xl font-bold text-ink">
-                    Projects built &amp; deployed on Vercel
+                    Projects built &amp; deployed live
                   </h2>
                 </div>
                 <span className="nb-tag bg-elevated px-2.5 py-1 font-mono text-ink">
@@ -564,7 +564,7 @@ export default function IdeWorkspace({
                                 backgroundColor: 'var(--accent-emerald-soft)',
                               }}
                             >
-                              ● VERCEL LIVE
+                              {liveUrl.includes('streamlit.app') ? '● STREAMLIT LIVE' : '● VERCEL LIVE'}
                             </span>
                           )}
                         </div>
