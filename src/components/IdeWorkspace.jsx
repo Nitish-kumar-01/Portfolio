@@ -68,9 +68,10 @@ export default function IdeWorkspace({
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex shrink-0 items-center gap-2 whitespace-nowrap border-r-2 border-line px-4 py-2.5 font-mono text-sm transition-colors ${
                   isActive
-                    ? 'bg-surface font-bold text-ink'
-                    : 'font-medium text-muted hover:bg-elevated/70 hover:text-ink'
+                    ? 'border-t-2 bg-surface font-bold text-ink'
+                    : 'border-t-2 border-t-transparent font-medium text-muted hover:bg-elevated/70 hover:text-ink'
                 }`}
+                style={isActive ? { borderTopColor: tab.extColor } : undefined}
               >
                 <span
                   className="px-1 py-0.5 text-[10px] font-extrabold"
@@ -176,6 +177,55 @@ export default function IdeWorkspace({
           {/* TAB 1: about.ts */}
           {activeTab === 'about' && (
             <>
+              {/* Quick Recruiter Highlight Strip */}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="nb-card-sm overflow-hidden p-3">
+                  <div className="-mx-3 -mt-3 mb-2 h-1" style={{ background: 'var(--tn-blue)' }} />
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    IIT (BHU) &apos;27
+                  </p>
+                  <p className="mt-0.5 font-heading text-lg font-bold text-ink">8.46 CGPA</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('cp')}
+                  className="nb-card-sm nb-card-hover overflow-hidden p-3 text-left"
+                >
+                  <div className="-mx-3 -mt-3 mb-2 h-1" style={{ background: 'var(--tn-yellow)' }} />
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    LeetCode Knight
+                  </p>
+                  <p className="mt-0.5 font-heading text-lg font-bold text-ink">1,980 Max</p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('cp')}
+                  className="nb-card-sm nb-card-hover overflow-hidden p-3 text-left"
+                >
+                  <div className="-mx-3 -mt-3 mb-2 h-1" style={{ background: 'var(--tn-purple)' }} />
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    CF Expert · CC 4★
+                  </p>
+                  <p className="mt-0.5 font-heading text-lg font-bold text-ink">1646 · 1842</p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('projects')}
+                  className="nb-card-sm nb-card-hover overflow-hidden p-3 text-left"
+                >
+                  <div className="-mx-3 -mt-3 mb-2 h-1" style={{ background: 'var(--tn-green)' }} />
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    Vercel Live Apps
+                  </p>
+                  <p className="mt-0.5 font-heading text-lg font-bold text-ink">
+                    {portfolio.projects.length} Deployed
+                  </p>
+                </button>
+              </div>
+
               <RecruiterMatcher onFilterTech={onSelectTech} />
 
               <section id="about" className="space-y-2.5">

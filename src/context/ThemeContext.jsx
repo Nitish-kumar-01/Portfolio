@@ -4,7 +4,7 @@ import { THEMES, ThemeContext } from './themeStore';
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
     if (typeof window === 'undefined') return 'midnight';
-    const stored = window.localStorage.getItem('nk-portfolio-theme-v2');
+    const stored = window.localStorage.getItem('nk-portfolio-theme-v3');
     if (THEMES.some((t) => t.id === stored)) return stored;
     return 'midnight';
   });
@@ -19,7 +19,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
-    window.localStorage.setItem('nk-portfolio-theme-v2', theme);
+    window.localStorage.setItem('nk-portfolio-theme-v3', theme);
   }, [theme, activeThemeObj.isDark]);
 
   const setTheme = (nextId) => {

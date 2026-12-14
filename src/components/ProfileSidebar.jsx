@@ -60,6 +60,7 @@ export default function ProfileSidebar({
   onOpenTerminal,
 }) {
   const [copied, setCopied] = useState(false);
+  const [avatarStep, setAvatarStep] = useState(0); // 0: /profile.jpg -> 1: GitHub avatar -> 2: NK monogram
   const { identity } = portfolio;
 
   const copyEmail = () => {
@@ -75,12 +76,37 @@ export default function ProfileSidebar({
       <div className="nb-card flex shrink-0 flex-col gap-4 p-4 sm:p-5">
         <div className="-mx-4 -mt-4 mb-0 h-1.5 sm:-mx-5 sm:-mt-5" style={{ background: 'var(--tn-blue)' }} />
 
-        <div className="flex items-center gap-3 pt-1">
+        <div className="flex items-center gap-3.5 pt-1">
           <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center border-2 bg-elevated font-mono text-lg font-bold sm:h-14 sm:w-14"
+            className="nb-shadow-sm relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border-2 bg-elevated font-mono text-lg font-bold"
             style={{ borderColor: 'var(--tn-blue)', color: 'var(--tn-blue)' }}
           >
-            NK
+            {avatarStep === 0 && (
+              <img
+                src="/profile.jpg"
+                alt={identity.name}
+                width={64}
+                height={64}
+                onError={() => setAvatarStep(1)}
+                className="h-full w-full object-cover"
+              />
+            )}
+            {avatarStep === 1 && (
+              <img
+                src="https://avatars.githubusercontent.com/u/186460983?v=4"
+                alt={identity.name}
+                width={64}
+                height={64}
+                onError={() => setAvatarStep(2)}
+                className="h-full w-full object-cover"
+              />
+            )}
+            {avatarStep === 2 && <span>NK</span>}
+            <span
+              title="Open to Full-Time SDE Roles (2027 Batch)"
+              className="absolute bottom-0.5 right-0.5 h-3 w-3 border border-black"
+              style={{ backgroundColor: 'var(--tn-green)' }}
+            />
           </div>
           <div className="min-w-0">
             <h1 className="font-heading text-xl font-bold leading-tight text-ink">
