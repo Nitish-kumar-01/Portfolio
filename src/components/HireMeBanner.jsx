@@ -18,7 +18,7 @@ export default function HireMeBanner() {
               {availability.statusText}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Available: {availability.availableFrom} · Backend, Full-Stack (MERN) &amp; SDE Roles
+              Available: {availability.availableFrom} · Backend, Full-Stack (MERN) &amp; SDE-1 Roles
             </p>
           </div>
 

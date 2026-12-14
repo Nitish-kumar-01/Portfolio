@@ -9,11 +9,11 @@
 
 ## 1. Positioning & Target Roles
 
-- **Target Roles:** Software Development Engineer (SDE-1 / Intern), Backend Engineer (Node.js / Distributed Systems / C++), Full-Stack Developer (MERN)
+- **Target Roles:** Software Development Engineer (SDE-1 / Full-Time), Backend Engineer (Node.js / Distributed Systems / C++), Full-Stack Developer (MERN)
 - **Target Companies:** High-growth tech startups, product-based MNCs, FinTech / E-Commerce / SaaS teams
 - **Availability:**
   - Graduating: **May 2027** (B.Tech, IIT (BHU) Varanasi)
-  - Internship / Full-Time Availability: `[GAP: Confirm exact availability window for off-campus SDE roles]`
+  - Full-Time Placement Availability: **May 2027**
 - **Recommended One-Line Positioning Statement:**
   > *"IIT (BHU) Software Developer & Competitive Programmer (CF Expert, LC Knight) building secure, scalable MERN backends and real-time web systems."*
   - *Alternative (shorter for Hero):* *"Building production-grade backends, real-time apps, and high-efficiency algorithms."*

@@ -80,9 +80,9 @@ export default function ContactSection() {
               Let&apos;s build something reliable
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              Actively seeking Software Developer (Backend / Full-Stack / SDE) internships and
-              2027 new-grad opportunities. Happy to share walkthroughs of ShopForge, ChatVista, or
-              my Beckkon Systems work.
+              Actively seeking Full-Time Software Development Engineer (SDE-1 / Backend /
+              Full-Stack) placement opportunities for the 2027 graduating batch. Happy to share
+              walkthroughs of ShopForge, ChatVista, or my Beckkon Systems work.
             </p>
 
             <div className="mt-6 space-y-3">
