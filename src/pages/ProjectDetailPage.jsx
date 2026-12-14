@@ -1,0 +1,245 @@
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  Github,
+  Lightbulb,
+  ShieldAlert,
+  Triangle,
+  Users,
+} from 'lucide-react';
+import portfolio from '../data/portfolio.json';
+import ArchitectureDiagram from '../components/ArchitectureDiagram';
+import SchedVizSimulator from '../components/SchedVizSimulator';
+import NotFoundPage from './NotFoundPage';
+
+export default function ProjectDetailPage() {
+  const { slug } = useParams();
+  const projectIndex = portfolio.projects.findIndex((p) => p.slug === slug);
+  const project = portfolio.projects[projectIndex];
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (project) {
+      document.title = `${project.name} — Case Study | Nitish Kumar`;
+    }
+  }, [slug, project]);
+
+  if (!project) return <NotFoundPage />;
+
+  const nextProject = portfolio.projects[(projectIndex + 1) % portfolio.projects.length];
+  const githubUrl = project.links?.github || portfolio.identity.links.github;
+  const liveUrl = project.links?.live;
+
+  return (
+    <main id="main-content" className="py-12 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* Top Breadcrumb & Quick Links */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
+          <Link
+            to="/#projects"
+            className="inline-flex items-center gap-2 font-mono text-xs text-muted transition hover:text-ink"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Projects</span>
+          </Link>
+
+          <div className="flex items-center gap-2.5">
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-cyan-400"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>Live Vercel App</span>
+              </a>
+            )}
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-strong bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-cyan-400/40"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span>View Source</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Header */}
+        <header className="mt-8">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-accent">
+            <span>{project.category}</span>
+            <span>·</span>
+            <span>{project.year}</span>
+            {project.formerName && (
+              <>
+                <span>·</span>
+                <span className="text-subtle">Formerly {project.formerName}</span>
+              </>
+            )}
+          </div>
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            {project.name}
+          </h1>
+          <p className="mt-2 text-lg font-medium text-muted">{project.subtitle}</p>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">{project.oneLiner}</p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <span
+                key={t}
+                className="rounded-lg border border-line bg-surface px-2.5 py-1 font-mono text-xs text-ink"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </header>
+
+        {/* Vercel Deployment Showcase Frame */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface shadow-xl">
+          <div className="flex items-center justify-between border-b border-line bg-elevated px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+            </div>
+            <div className="flex items-center gap-1.5 rounded-md border border-line bg-canvas px-3 py-0.5 font-mono text-xs text-muted">
+              <Triangle className="h-2.5 w-2.5 fill-current text-ink" />
+              <span>{liveUrl || project.vercelHost}</span>
+            </div>
+            <span className="font-mono text-[11px] text-emerald-400">● Ready</span>
+          </div>
+
+          <div className="aspect-[16/10] w-full bg-zinc-950">
+            {liveUrl ? (
+              <iframe
+                title={`${project.name} Vercel Live Preview`}
+                src={liveUrl}
+                className="h-full w-full border-0 bg-white"
+              />
+            ) : (
+              <img
+                src={project.previewImage}
+                alt={`${project.name} architecture & UI preview`}
+                width={800}
+                height={500}
+                className="h-full w-full object-cover"
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Interactive SchedViz Simulator if applicable */}
+        {project.interactiveDemo && (
+          <div className="mt-10">
+            <SchedVizSimulator />
+          </div>
+        )}
+
+        {/* Case Study Sections */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="font-heading text-lg font-bold text-ink">Problem Statement</h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              {project.caseStudy.problem}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <div className="flex items-center gap-2">
+              <Users className="h-4 w-4 text-accent" />
+              <h2 className="font-heading text-lg font-bold text-ink">Target Users &amp; Role</h2>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">{project.caseStudy.users}</p>
+            <p className="mt-3 rounded-lg border border-line bg-elevated px-3 py-2 font-mono text-xs text-ink">
+              {project.caseStudy.myRole}
+            </p>
+          </div>
+        </div>
+
+        {/* System Architecture Pipeline */}
+        <ArchitectureDiagram nodes={project.caseStudy.architecture} />
+
+        {/* Key Features & Hardest Challenge */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="font-heading text-lg font-bold text-ink">Key Engineering Features</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              {project.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-amber-500/30 bg-surface p-6">
+            <div className="flex items-center gap-2 text-amber-400">
+              <ShieldAlert className="h-5 w-5" />
+              <h2 className="font-heading text-lg font-bold text-ink">
+                Hardest Challenge &amp; Solution
+              </h2>
+            </div>
+            <p className="mt-3 text-sm font-medium text-ink">
+              {project.caseStudy.hardestChallenge}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{project.caseStudy.solution}</p>
+          </div>
+        </div>
+
+        {/* Results & Next Improvements */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="font-heading text-lg font-bold text-ink">Results &amp; Impact</h2>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              {project.caseStudy.results.map((r) => (
+                <li key={r} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <div className="flex items-center gap-2">
+              <Lightbulb className="h-4 w-4 text-accent" />
+              <h2 className="font-heading text-lg font-bold text-ink">What I&apos;d Improve Next</h2>
+            </div>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              {project.caseStudy.improvements.map((imp) => (
+                <li key={imp} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                  <span>{imp}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Next Project Footer */}
+        <div className="mt-12 flex items-center justify-between rounded-2xl border border-line bg-surface p-6">
+          <div>
+            <p className="font-mono text-xs text-subtle">Next Case Study</p>
+            <p className="mt-1 font-heading text-xl font-bold text-ink">{nextProject.name}</p>
+          </div>
+          <Link
+            to={`/projects/${nextProject.slug}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-cyan-400"
+          >
+            <span>Explore</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,61 @@
+/* Phase 1 Design System Tokens — Dark-first with full Light Mode support */
+
+:root {
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode Palette (WCAG AA contrast) */
+  --bg-primary: #fafafa;
+  --bg-secondary: #f4f4f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Brand Accents */
+  --accent-primary: #0891b2;
+  --accent-primary-hover: #0e7490;
+  --accent-primary-soft: rgba(8, 145, 178, 0.1);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.05), 0 8px 24px -8px rgba(9, 9, 11, 0.08);
+  --shadow-glow: 0 0 0 1px rgba(8, 145, 178, 0.25), 0 12px 32px -8px rgba(8, 145, 178, 0.18);
+}
+
+.dark {
+  /* Dark Mode Palette (Default Developer Aesthetic) */
+  --bg-primary: #09090b;
+  --bg-secondary: #111114;
+  --bg-surface: #141418;
+  --bg-surface-elevated: #18181d;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Brand Accents on Dark */
+  --accent-primary: #22d3ee;
+  --accent-primary-hover: #06b6d4;
+  --accent-primary-soft: rgba(34, 211, 238, 0.12);
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+
+  /* Shadows */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 16px 40px -12px rgba(34, 211, 238, 0.2);
+}

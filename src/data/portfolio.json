@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-12-14",
+    "phase": "Phase 2 - MVP Build"
+  },
+  "identity": {
+    "name": "Nitish Kumar",
+    "shortName": "Nitish",
+    "roleLine": "Software Developer · Competitive Programmer · Full-Stack (MERN)",
+    "tagline": "Building secure MERN backends, real-time Socket.IO systems, and high-efficiency C++ algorithms.",
+    "bio": "I am a pre-final year B.Tech student at IIT (BHU) Varanasi who enjoys designing reliable backend architectures, securing APIs at scale, and solving algorithmic problems under contest pressure. From building Smart Campus backend modules during my internship at Beckkon Systems to competing as a Codeforces Expert and LeetCode Knight, I focus on shipping clean, measurable engineering.",
+    "availability": {
+      "openToWork": true,
+      "statusText": "Open to SDE Intern & 2027 New Grad Roles",
+      "graduatingYear": 2027,
+      "availableFrom": "May 2027 (Full-Time) / Immediate (Intern)"
+    },
+    "location": "Varanasi, India · Open to Relocation",
+    "email": "nitishkumarnh45@gmail.com",
+    "phone": "+91-7319890280",
+    "showPhonePublicly": false,
+    "links": {
+      "github": "https://github.com/Nitish-kumar-01",
+      "linkedin": "https://www.linkedin.com/in/nitish-kumar-40099a285/",
+      "resumePdf": "/Nitish_Kumar_Resume.pdf"
+    }
+  },
+  "education": [
+    {
+      "degree": "B.Tech in Mining Engineering and Technology",
+      "institute": "Indian Institute of Technology (BHU) Varanasi",
+      "boardOrUniversity": "IIT (BHU)",
+      "score": "8.46 CGPA",
+      "period": "2023 – 2027"
+    },
+    {
+      "degree": "Senior Secondary (Class XII)",
+      "institute": "Gaya College, Gaya",
+      "boardOrUniversity": "BSEB",
+      "score": "85.80%",
+      "period": "2023"
+    },
+    {
+      "degree": "Matriculation (Class X)",
+      "institute": "Utkramit High School, Dobhi, Gaya",
+      "boardOrUniversity": "BSEB",
+      "score": "90.60%",
+      "period": "2021"
+    }
+  ],
+  "experience": [
+    {
+      "id": "beckkon-systems",
+      "company": "Beckkon Systems",
+      "role": "Software Developer Intern",
+      "project": "Smart Campus Platform",
+      "period": "May 2026 – Jul 2026",
+      "location": "IIT (BHU) Incubated Startup",
+      "summary": "Engineered core Node.js/Express REST APIs, MongoDB schemas, and JWT/RBAC security layers for the Smart Campus Platform.",
+      "tech": ["Node.js", "Express.js", "MongoDB", "JWT", "RBAC", "Postman", "Git"],
+      "bullets": [
+        "Developed RESTful backend APIs using Node.js and Express.js for core modules of the Smart Campus Platform, including attendance tracking and student data management.",
+        "Contributed to MongoDB collection design and optimized queries for efficient student data storage and retrieval.",
+        "Implemented JWT authentication and role-based access control (RBAC) to secure API endpoints and restrict access by role.",
+        "Structured the backend into modular routes, controllers, and middleware with request validation and centralized error handling.",
+        "Tested and debugged APIs using Postman and collaborated with the team via Git and GitHub."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "shopforge",
+      "name": "ShopForge",
+      "formerName": "CartNest",
+      "category": "Full-Stack / MERN",
+      "subtitle": "Full-Stack E-Commerce Platform",
+      "year": "2026",
+      "featured": true,
+      "vercelHost": "shopforge.vercel.app",
+      "previewImage": "/previews/shopforge-preview.svg",
+      "oneLiner": "Full-stack MERN e-commerce platform with Razorpay HMAC verification, atomic inventory locks, and role-based customer/admin flows.",
+      "tech": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Razorpay",
+        "Tailwind CSS",
+        "JWT",
+        "Multer",
+        "ImageKit",
+        "bcrypt"
+      ],
+      "links": {
+        "github": null,
+        "live": null
+      },
+      "highlights": [
+        "Built product catalog, cart, order management, and Razorpay checkout secured with HMAC signature verification.",
+        "Hardened APIs with JWT, RBAC, rate limiting, bcrypt password hashing, and NoSQL injection sanitization.",
+        "Designed indexed MongoDB schemas for fast product search and prevented overselling via atomic stock updates.",
+        "Integrated Multer + ImageKit cloud uploads and role-based React.js protected routes for customer and admin flows."
+      ],
+      "caseStudy": {
+        "problem": "E-commerce apps often break under concurrent checkouts (overselling stock) or expose unverified payment callbacks and unvalidated API payloads.",
+        "users": "Shoppers browsing and purchasing products seamlessly, plus Store Admins managing inventory, orders, and media uploads.",
+        "myRole": "Solo Full-Stack Engineer — architected MongoDB schemas, hardened Express REST APIs, integrated Razorpay & ImageKit, and built the responsive React/Tailwind UI.",
+        "architecture": [
+          { "node": "React + Tailwind", "detail": "Protected customer/admin routes & responsive storefront" },
+          { "node": "Express Security Layer", "detail": "JWT + RBAC + Rate Limiter + NoSQL Sanitizer" },
+          { "node": "MongoDB + Indexes", "detail": "Text-indexed catalog & atomic $inc stock locks" },
+          { "node": "Razorpay & ImageKit", "detail": "HMAC-SHA256 payment check & Multer CDN uploads" }
+        ],
+        "hardestChallenge": "Preventing inventory overselling when multiple users attempt to purchase the last unit simultaneously while verifying Razorpay payment authenticity.",
+        "solution": "Used conditional atomic MongoDB updates (stock >= qty) before order confirmation and server-side Razorpay HMAC-SHA256 signature verification prior to marking payments settled.",
+        "results": [
+          "Eliminated race-condition overselling via atomic database operations.",
+          "Secured every protected endpoint with JWT, RBAC, rate limiting, and NoSQL injection sanitization.",
+          "Accelerated product catalog lookups with compound and text MongoDB indexes."
+        ],
+        "improvements": [
+          "Add Redis caching for hot catalog queries and flash-sale inventory counters.",
+          "Add automated end-to-end Playwright checkout tests and webhook retry queues."
+        ]
+      }
+    },
+    {
+      "slug": "chatvista",
+      "name": "ChatVista",
+      "category": "Real-Time",
+      "subtitle": "Real-Time Chat Application",
+      "year": "2026",
+      "featured": true,
+      "vercelHost": "chatvista.vercel.app",
+      "previewImage": "/previews/chatvista-preview.svg",
+      "oneLiner": "Real-time direct and group messaging app powered by Socket.IO rooms, presence tracking, and MongoDB persistence.",
+      "tech": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "Socket.IO",
+        "MongoDB",
+        "JWT",
+        "bcrypt",
+        "ImageKit",
+        "Vercel"
+      ],
+      "links": {
+        "github": null,
+        "live": null
+      },
+      "highlights": [
+        "Built real-time 1:1 and group chat using Socket.IO rooms with persistent message history in MongoDB.",
+        "Implemented live typing indicators and online/offline user presence with automatic inactivity cleanup.",
+        "Designed JWT + bcrypt authentication, ImageKit profile uploads, and group admin controls.",
+        "Managed socket connection lifecycle and event cleanup for reliable messaging; deployed on Vercel."
+      ],
+      "caseStudy": {
+        "problem": "Real-time chat apps easily suffer from stale socket listeners, ghost online statuses, and slow message history loading across group rooms.",
+        "users": "Individuals and teams needing instant direct messages, moderated group rooms, and live presence feedback.",
+        "myRole": "Full-Stack Developer — designed the Socket.IO room event protocol, JWT auth flow, MongoDB persistence, and Vercel deployment.",
+        "architecture": [
+          { "node": "React Socket Client", "detail": "Lifecycle-managed hooks with debounced typing events" },
+          { "node": "Socket.IO + Express", "detail": "Authenticated rooms, presence map & admin events" },
+          { "node": "MongoDB Persistence", "detail": "Indexed conversation history & participant roles" },
+          { "node": "ImageKit + Vercel", "detail": "Optimized profile media & frontend edge hosting" }
+        ],
+        "hardestChallenge": "Avoiding memory leaks from duplicate React socket listeners and stale typing/online indicators when users disconnect unexpectedly.",
+        "solution": "Centralized socket initialization with strict useEffect listener cleanup, server-side disconnect tracking, and debounced inactivity timers that auto-clear typing states.",
+        "results": [
+          "Reliable bidirectional room messaging with persisted MongoDB history.",
+          "Zero ghost typing indicators via automatic inactivity timeout cleanup.",
+          "Live web application deployed on Vercel with ImageKit avatar uploads."
+        ],
+        "improvements": [
+          "Integrate Redis Pub/Sub adapter to scale Socket.IO horizontally across multiple server instances.",
+          "Add message read receipts, emoji reactions, and optimistic offline send queue."
+        ]
+      }
+    },
+    {
+      "slug": "schedviz",
+      "name": "SchedViz",
+      "category": "Systems / C++",
+      "subtitle": "Process Scheduling Analyzer",
+      "year": "Dec 2025",
+      "featured": true,
+      "vercelHost": "schedviz-os.cpp",
+      "previewImage": "/previews/schedviz-preview.svg",
+      "oneLiner": "C++ OS CPU scheduling simulator with FCFS, SJF, Round Robin, Priority Aging, and a DP-based Multi-Core Optimizer.",
+      "tech": [
+        "C++",
+        "STL",
+        "Operating Systems",
+        "Dynamic Programming",
+        "OOP"
+      ],
+      "links": {
+        "github": null,
+        "live": null
+      },
+      "interactiveDemo": true,
+      "highlights": [
+        "Implemented FCFS, SJF, and Round Robin CPU scheduling algorithms in modular C++ using OOP and STL containers.",
+        "Added Priority Aging to prevent process starvation and built a DP-based Multi-Core Scheduling Optimizer.",
+        "Generated ASCII Gantt charts and comparative tables for Average Waiting Time (AWT) and Turnaround Time (TAT)."
+      ],
+      "caseStudy": {
+        "problem": "Understanding OS scheduling trade-offs (starvation in SJF/priority vs. context-switch overhead in Round Robin) and multi-core load balancing is hard without visual side-by-side metrics.",
+        "users": "CS students and systems engineers comparing CPU scheduling algorithms and optimal core partitioning.",
+        "myRole": "Systems Programmer — architected extensible OOP scheduler interfaces in C++, implemented Priority Aging, and designed the DP Multi-Core Optimizer.",
+        "architecture": [
+          { "node": "OOP Scheduler Base", "detail": "Polymorphic interface for pluggable scheduling policies" },
+          { "node": "STL Simulation Engine", "detail": "Priority queues & ready deques for FCFS / SJF / RR" },
+          { "node": "DP Multi-Core Optimizer", "detail": "Subset/partition DP minimizing multi-core makespan" },
+          { "node": "ASCII Gantt & Metrics", "detail": "Timeline chart + AWT / TAT comparative table" }
+        ],
+        "hardestChallenge": "Preventing low-priority starvation while minimizing total makespan across multiple CPU cores.",
+        "solution": "Implemented dynamic Priority Aging that increments waiting process priorities per tick, paired with a Dynamic Programming partition solver for balanced multi-core burst assignment.",
+        "results": [
+          "Side-by-side AWT and TAT benchmarking across FCFS, SJF, Round Robin, and Aging.",
+          "Eliminated process starvation in priority queues via configurable aging intervals.",
+          "Interactive browser port included right inside this portfolio case study."
+        ],
+        "improvements": [
+          "Add Multi-Level Feedback Queue (MLFQ) and context-switch penalty modeling.",
+          "Compile the C++ core to WebAssembly (WASM) for native-speed browser execution."
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": ["C++", "JavaScript", "SQL", "HTML", "CSS"]
+    },
+    {
+      "group": "Frontend",
+      "items": ["React.js", "Tailwind CSS", "Framer Motion"]
+    },
+    {
+      "group": "Backend & Real-Time",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "Socket.IO",
+        "WebSockets",
+        "JWT",
+        "bcrypt",
+        "Razorpay",
+        "Multer",
+        "ImageKit"
+      ]
+    },
+    {
+      "group": "Databases & DevOps",
+      "items": ["MongoDB", "Mongoose", "Redis", "Docker", "Vercel", "Git", "GitHub", "Postman"]
+    },
+    {
+      "group": "Core CS & Concepts",
+      "items": [
+        "Data Structures & Algorithms",
+        "Operating Systems",
+        "DBMS",
+        "OOP",
+        "Computer Networks",
+        "System Design",
+        "MVC Architecture",
+        "API Security",
+        "Database Indexing",
+        "Dynamic Programming"
+      ]
+    }
+  ],
+  "competitiveProgramming": {
+    "platforms": [
+      {
+        "id": "leetcode",
+        "name": "LeetCode",
+        "handle": null,
+        "profileUrl": null,
+        "badge": "Knight",
+        "maxRating": 1980,
+        "accent": "#F59E0B",
+        "highlights": [
+          "Global Rank 655 in Weekly Contest 510 (25,000+ participants)",
+          "Global Rank 840 in Weekly Contest 513 (25,000+ participants)"
+        ]
+      },
+      {
+        "id": "codeforces",
+        "name": "Codeforces",
+        "handle": null,
+        "profileUrl": null,
+        "badge": "Expert",
+        "maxRating": 1646,
+        "accent": "#3B82F6",
+        "highlights": [
+          "Global Rank 1058 in Round 1107 (Div. 3) among 25,000+ participants"
+        ]
+      },
+      {
+        "id": "codechef",
+        "name": "CodeChef",
+        "handle": null,
+        "profileUrl": null,
+        "badge": "4 Star",
+        "maxRating": 1842,
+        "accent": "#EA580C",
+        "highlights": [
+          "Global Rank 108 in Starters 247",
+          "Global Rank 124 in Starters 245"
+        ]
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "title": "Flipkart GRID 8.0 — Semifinalist",
+      "year": "2026",
+      "detail": "Semifinalist in national-level Software Development competition among 1.65 lakh+ participants."
+    },
+    {
+      "title": "Knight on LeetCode (Max Rating: 1980)",
+      "year": "2026",
+      "detail": "Global Ranks 655 & 840 in Weekly Contests 510 & 513 (25,000+ participants)."
+    },
+    {
+      "title": "Expert on Codeforces (Max Rating: 1646)",
+      "year": "2026",
+      "detail": "Global Rank 1058 in Codeforces Round 1107 (Div. 3) among 25,000+ participants."
+    },
+    {
+      "title": "4 Star on CodeChef (Max Rating: 1842)",
+      "year": "2026",
+      "detail": "Global Rank 108 in Starters 247 & Global Rank 124 in Starters 245."
+    }
+  ],
+  "positionsOfResponsibility": [
+    {
+      "role": "Marketing Executive",
+      "organization": "Technex'25, IIT (BHU) Varanasi",
+      "period": "Jan 2025 – Mar 2025",
+      "description": "Managed event promotions and brand outreach, pitching to companies via calls and securing sponsorships for the annual tech fest."
+    },
+    {
+      "role": "Event Executive",
+      "organization": "Kashi Yatra'25, IIT (BHU) Varanasi",
+      "period": "Dec 2024 – Jan 2025",
+      "description": "Planned and executed multiple cultural events, coordinating with participants to ensure smooth flow and higher participation."
+    }
+  ]
+}
