@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import DeveloperTerminal from './components/DeveloperTerminal';
 import MessageModal from './components/MessageModal';
+import SignatureIntro from './components/SignatureIntro';
 import HomePage from './pages/HomePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import ResumePage from './pages/ResumePage';
@@ -40,6 +41,7 @@ function AppShell() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-canvas text-ink">
+      <SignatureIntro />
       <PixelGridBackdrop />
       {!isHome && <Navbar onOpenCommand={() => setCommandOpen(true)} />}
 
