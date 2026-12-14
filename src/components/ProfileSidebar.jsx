@@ -37,6 +37,7 @@ const GROUP_COLORS = {
 };
 
 const HIGHLIGHTS = [
+  { metric: '2nd Place', label: 'BNY Hackathon Finalist' },
   { metric: 'Semifinalist', label: 'Flipkart GRID 8.0 (1.65L+)' },
   { metric: '1,980 Peak', label: 'LeetCode Knight' },
   { metric: '1,646 Peak', label: 'Codeforces Expert' },

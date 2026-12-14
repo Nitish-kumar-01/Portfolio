@@ -17,11 +17,15 @@ import RecruiterMatcher from './RecruiterMatcher';
 import CompetitiveStats from './CompetitiveStats';
 import GitHubActivity from './GitHubActivity';
 import ContactSection from './ContactSection';
+import JourneyTab from './JourneyTab';
+import BlogTab from './BlogTab';
 import { trackEvent } from '../utils/analytics';
 
 const FILE_TABS = [
   { id: 'about', ext: 'TS', extColor: 'var(--tn-blue)', label: 'about.ts' },
   { id: 'projects', ext: 'MD', extColor: 'var(--tn-purple)', label: 'projects.md' },
+  { id: 'journey', ext: 'MD', extColor: 'var(--tn-yellow)', label: 'journey.md' },
+  { id: 'blog', ext: 'MD', extColor: 'var(--tn-cyan)', label: 'blog.md' },
   { id: 'cp', ext: 'MD', extColor: 'var(--tn-orange)', label: 'cp-stats.md' },
   { id: 'skills', ext: 'MD', extColor: 'var(--tn-green)', label: 'skills.md' },
 ];
@@ -432,6 +436,40 @@ export default function IdeWorkspace({
                   ))}
                 </div>
               </section>
+              {/* Latest Blog Posts Preview inside about.ts */}
+              <section className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="nb-section-label">Latest Posts &amp; Hackathon Notes</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('blog')}
+                    className="font-mono text-xs font-bold underline underline-offset-4"
+                    style={{ color: 'var(--tn-cyan)' }}
+                  >
+                    Open blog.md →
+                  </button>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {portfolio.blogPosts.slice(0, 2).map((post) => (
+                    <button
+                      key={post.slug}
+                      type="button"
+                      onClick={() => setActiveTab('blog')}
+                      className="nb-card-sm nb-card-hover p-4 text-left"
+                    >
+                      <span
+                        className="nb-tag inline-block px-2 py-0.5 font-mono"
+                        style={{ borderColor: 'var(--tn-purple)', color: 'var(--tn-purple)' }}
+                      >
+                        {post.category}
+                      </span>
+                      <h3 className="mt-2 font-heading text-sm font-bold text-ink">{post.title}</h3>
+                      <p className="mt-1 line-clamp-2 text-xs text-muted">{post.summary}</p>
+                    </button>
+                  ))}
+                </div>
+              </section>
             </>
           )}
 
@@ -651,7 +689,13 @@ export default function IdeWorkspace({
             </section>
           )}
 
-          {/* TAB 3: cp-stats.md */}
+          {/* TAB 3: journey.md */}
+          {activeTab === 'journey' && <JourneyTab />}
+
+          {/* TAB 4: blog.md */}
+          {activeTab === 'blog' && <BlogTab />}
+
+          {/* TAB 5: cp-stats.md */}
           {activeTab === 'cp' && (
             <div className="space-y-6">
               <CompetitiveStats compact />

@@ -46,6 +46,7 @@ export default function CompetitiveStats({ compact = false }) {
   const [hasLiveSync, setHasLiveSync] = useState(false);
 
   const gridHighlight = portfolio.achievements[0];
+  const bnyHighlight = portfolio.achievements[1];
 
   useEffect(() => {
     let active = true;
@@ -91,39 +92,38 @@ export default function CompetitiveStats({ compact = false }) {
           </div>
         </div>
 
-        {/* Flipkart GRID 8.0 Spotlight */}
-        <div
-          className="nb-card-sm mb-5 flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-5"
-          style={{ borderColor: 'var(--tn-yellow)' }}
-        >
-          <div className="flex items-start gap-3.5">
+        {/* Hackathon Spotlights (Flipkart GRID 8.0 & BNY Hackathon) */}
+        <div className="mb-5 grid gap-4 md:grid-cols-2">
+          {[gridHighlight, bnyHighlight].map((item) => (
             <div
-              className="border-2 p-2.5"
-              style={{ borderColor: 'var(--tn-yellow)', color: 'var(--tn-yellow)' }}
+              key={item.title}
+              className="nb-card-sm flex flex-col justify-between gap-3 p-4 sm:p-5"
+              style={{ borderColor: 'var(--tn-yellow)' }}
             >
-              <Trophy className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-heading text-base font-bold text-ink">
-                  {gridHighlight.title}
-                </h3>
-                <span
-                  className="nb-tag px-2 py-0.5 font-mono"
+              <div className="flex items-start gap-3">
+                <div
+                  className="border-2 p-2"
                   style={{ borderColor: 'var(--tn-yellow)', color: 'var(--tn-yellow)' }}
                 >
-                  {gridHighlight.year}
-                </span>
+                  <Trophy className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-heading text-sm font-bold text-ink sm:text-base">
+                      {item.title}
+                    </h3>
+                    <span
+                      className="nb-tag px-2 py-0.5 font-mono"
+                      style={{ borderColor: 'var(--tn-yellow)', color: 'var(--tn-yellow)' }}
+                    >
+                      {item.year}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.detail}</p>
+                </div>
               </div>
-              <p className="mt-1 text-xs text-muted sm:text-sm">{gridHighlight.detail}</p>
             </div>
-          </div>
-          <div
-            className="shrink-0 font-mono text-xs font-bold"
-            style={{ color: 'var(--tn-yellow)' }}
-          >
-            1.65L+ Participants
-          </div>
+          ))}
         </div>
 
         {/* CP Platform Cards */}

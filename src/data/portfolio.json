@@ -469,6 +469,11 @@
       "detail": "Semifinalist in national-level Software Development competition among 1.65 lakh+ participants."
     },
     {
+      "title": "BNY Hackathon — 2nd Place (Finalist)",
+      "year": "2026",
+      "detail": "Reached the finals and secured 2nd Place building a reliable, high-throughput backend solution."
+    },
+    {
       "title": "Knight on LeetCode (Max Rating: 1980)",
       "year": "2026",
       "detail": "Global Ranks 655 & 840 in Weekly Contests 510 & 513 (25,000+ participants)."
@@ -496,6 +501,218 @@
       "organization": "Kashi Yatra'25, IIT (BHU) Varanasi",
       "period": "Dec 2024 – Jan 2025",
       "description": "Planned and executed multiple cultural events, coordinating with participants to ensure smooth flow and higher participation."
+    }
+  ],
+  "journey": [
+    {
+      "id": "beckkon",
+      "title": "Software Developer Intern",
+      "badge": "Smart Campus",
+      "badgeColor": "green",
+      "meta": "Beckkon Systems · May 2026 – Jul 2026",
+      "category": "Internship",
+      "bullets": [
+        "Developed RESTful backend APIs in Node.js & Express.js for attendance tracking and student data management.",
+        "Contributed to MongoDB collection design and optimized queries for fast student retrieval.",
+        "Implemented JWT authentication, role-based access control (RBAC), request validation, and centralized error handling."
+      ],
+      "tags": ["Node.js", "Express.js", "MongoDB", "JWT", "RBAC"]
+    },
+    {
+      "id": "bny-hackathon",
+      "title": "2nd Place — BNY Hackathon (Finalist)",
+      "badge": "2nd Place",
+      "badgeColor": "yellow",
+      "meta": "BNY Hackathon Finals · 2026",
+      "category": "Hackathon",
+      "description": "Advanced through the hackathon rounds to the finals and secured 2nd Place for architecting and shipping a reliable, production-minded software solution under tight deadline pressure.",
+      "tags": ["System Design", "Backend", "FinTech"]
+    },
+    {
+      "id": "flipkart-grid",
+      "title": "Semifinalist — Flipkart GRID 8.0",
+      "badge": "Semifinalist",
+      "badgeColor": "yellow",
+      "meta": "National Software Development Track · 2026",
+      "category": "Hackathon",
+      "description": "Selected as a national Semifinalist among 1.65 lakh+ participants in Flipkart GRID 8.0 Software Development competition.",
+      "tags": ["DSA", "Software Engineering", "System Design"]
+    },
+    {
+      "id": "leetcode-knight",
+      "title": "LeetCode Knight (Max: 1980)",
+      "badge": "1,980 Peak Rating",
+      "badgeColor": "yellow",
+      "meta": "LeetCode · Present",
+      "category": "Achievement",
+      "description": "Earned Knight badge with Global Ranks 655 and 840 in Weekly Contests 510 and 513 among 25,000+ participants.",
+      "tags": ["Algorithms", "Dynamic Programming", "Graphs"]
+    },
+    {
+      "id": "codeforces-expert",
+      "title": "Codeforces Expert (Max: 1646)",
+      "badge": "Expert · 1646",
+      "badgeColor": "blue",
+      "meta": "Codeforces · Present",
+      "category": "Achievement",
+      "description": "Achieved Expert rating (1646 Max) and secured Global Rank 1058 in Codeforces Round 1107 (Div. 3) among 25,000+ participants.",
+      "tags": ["Competitive Programming", "C++"]
+    },
+    {
+      "id": "codechef-4star",
+      "title": "CodeChef 4 Star (Max: 1842)",
+      "badge": "4 Star · 1842",
+      "badgeColor": "orange",
+      "meta": "CodeChef · Present",
+      "category": "Achievement",
+      "description": "Reached 4 Star rating with Global Rank 108 in Starters 247 and Global Rank 124 in Starters 245.",
+      "tags": ["Competitive Programming", "Problem Solving"]
+    },
+    {
+      "id": "technex",
+      "title": "Marketing Executive — Technex'25",
+      "badge": "Leadership",
+      "badgeColor": "purple",
+      "meta": "IIT (BHU) Varanasi · Jan 2025 – Mar 2025",
+      "category": "Leadership",
+      "description": "Managed event promotions and brand outreach, pitching companies via calls and securing sponsorships for IIT (BHU)'s annual technical fest.",
+      "tags": ["Outreach", "Sponsorships", "Leadership"]
+    },
+    {
+      "id": "kashiyatra",
+      "title": "Event Executive — Kashi Yatra'25",
+      "badge": "Leadership",
+      "badgeColor": "purple",
+      "meta": "IIT (BHU) Varanasi · Dec 2024 – Jan 2025",
+      "category": "Leadership",
+      "description": "Planned and executed multiple fest events, coordinating smoothly with participants to drive higher engagement.",
+      "tags": ["Operations", "Event Management"]
+    },
+    {
+      "id": "iit-bhu",
+      "title": "Indian Institute of Technology (BHU), Varanasi",
+      "badge": "CGPA: 8.46",
+      "badgeColor": "green",
+      "meta": "B.Tech in Mining Engineering and Technology · 2023 – 2027",
+      "category": "Education",
+      "description": "Pursuing B.Tech alongside intensive backend engineering, CS core fundamentals (OS, DBMS, CN, OOP, System Design), and competitive programming.",
+      "tags": ["IIT (BHU)", "Core CS", "8.46 CGPA"]
+    },
+    {
+      "id": "jee-milestone",
+      "title": "JEE Main & JEE Advanced Qualifier",
+      "badge": "IIT Qualified",
+      "badgeColor": "blue",
+      "meta": "National Entrance Examination · 2023",
+      "category": "Achievement",
+      "description": "Cleared both JEE Main and JEE Advanced in 2023, earning admission into the Indian Institute of Technology (BHU) Varanasi.",
+      "tags": ["JEE Main", "JEE Advanced", "Mathematics & Physics"]
+    },
+    {
+      "id": "senior-secondary",
+      "title": "Gaya College, Gaya — Senior Secondary (XII)",
+      "badge": "85.80%",
+      "badgeColor": "cyan",
+      "meta": "BSEB · 2023",
+      "category": "Education",
+      "description": "Completed Class XII board examinations with 85.80% while preparing for engineering entrance exams.",
+      "tags": ["BSEB", "Class XII", "PCM"]
+    },
+    {
+      "id": "matriculation",
+      "title": "Utkramit High School, Dobhi, Gaya — Matriculation (X)",
+      "badge": "90.60%",
+      "badgeColor": "cyan",
+      "meta": "BSEB · 2021",
+      "category": "Education",
+      "description": "Built a strong academic foundation in mathematics and science, scoring 90.60% in Class X board exams.",
+      "tags": ["BSEB", "Class X", "Foundation"]
+    }
+  ],
+  "blogPosts": [
+    {
+      "slug": "bny-hackathon-finals-2nd-place",
+      "title": "Reaching the Finals & Winning 2nd Place at the BNY Hackathon",
+      "date": "2026",
+      "readTime": "5 min read",
+      "category": "Hackathon",
+      "summary": "How we scoped a resilient backend architecture under tight hackathon clocks, avoided demo-day failure modes, and clinched 2nd Place in the finals.",
+      "tags": ["BNY Hackathon", "2nd Place", "Backend", "Architecture"],
+      "sections": [
+        {
+          "heading": "Why Most Hackathon Backends Break in the Final Round",
+          "body": "When teams rush to pack 10 features into 24–36 hours, edge cases around validation, concurrent requests, and error states are the first things cut. In the BNY Hackathon finals, judges probed reliability, edge-case behavior, and data consistency—not just slides."
+        },
+        {
+          "heading": "How We Designed for Speed and Correctness",
+          "body": "Instead of building fragile glue code, we locked down clean API contracts first: strict request validation, centralized error responses, idempotent state transitions, and clear separation between routes, controllers, and data access. Having battle-tested patterns from building ShopForge and Beckkon Systems APIs saved hours."
+        },
+        {
+          "heading": "Takeaways From Placing 2nd",
+          "body": "Ship one end-to-end flow that never crashes during a live stress test, make your system guarantees observable in the UI, and rehearse a crisp 3-minute technical walkthrough focusing on why your architecture handles failure gracefully."
+        }
+      ]
+    },
+    {
+      "slug": "preventing-overselling-shopforge",
+      "title": "Preventing Overselling in ShopForge (CartNest): Atomic MongoDB Locks & HMAC Payments",
+      "date": "2026",
+      "readTime": "7 min read",
+      "category": "Project Deep Dive",
+      "summary": "A practical engineering breakdown of conditional atomic inventory updates, Razorpay HMAC-SHA256 verification, and 417 automated tests.",
+      "tags": ["ShopForge", "MongoDB", "Razorpay", "Security"],
+      "sections": [
+        {
+          "heading": "The Classic Read-Then-Write Race Condition",
+          "body": "Checking `product.stock >= qty` in JavaScript and saving afterward fails immediately when two checkout requests arrive simultaneously. Both requests read `stock = 1`, both proceed, and your store sells inventory that doesn't exist."
+        },
+        {
+          "heading": "Conditional Atomic Updates in MongoDB",
+          "body": "By combining the guard condition and decrement into one atomic database operation (`findOneAndUpdate` with `stock: { $gte: qty }` and `$inc: { stock: -qty }`), MongoDB serializes the write at the document lock level—making overselling impossible without heavy distributed locks."
+        },
+        {
+          "heading": "Zero-Trust Payment Verification",
+          "body": "Client-side payment callbacks can be spoofed. ShopForge verifies every Razorpay payment server-side using HMAC-SHA256 signatures before transitioning order state, backed by JWT + RBAC, rate limiting, NoSQL sanitization, and 417 automated tests."
+        }
+      ]
+    },
+    {
+      "slug": "chatvista-realtime-socket-lifecycle",
+      "title": "Building ChatVista Without Ghost Presence or Duplicate Socket Listeners",
+      "date": "2026",
+      "readTime": "6 min read",
+      "category": "Project Deep Dive",
+      "summary": "Lessons from deploying a Socket.IO + MongoDB real-time chat app on Vercel: connection lifecycles, auto-clearing typing states, and room moderation.",
+      "tags": ["ChatVista", "Socket.IO", "React", "Real-Time"],
+      "sections": [
+        {
+          "heading": "Why React + Socket.IO Apps Leak Events",
+          "body": "In React StrictMode or fast route transitions, registering `socket.on('receive_message', ...)` without symmetrical cleanup leads to duplicate messages firing on every render. Centralizing socket registration and returning explicit `socket.off` cleanup handlers keeps state deterministic."
+        },
+        {
+          "heading": "Auto-Clearing Typing & Presence States",
+          "body": "If a user closes their laptop mid-sentence, naive typing indicators stay stuck forever. ChatVista pairs debounced client typing events with server-side inactivity timeouts and disconnect hooks so presence and typing badges clear cleanly."
+        }
+      ]
+    },
+    {
+      "slug": "flipkart-grid-and-cp-habits",
+      "title": "From Codeforces Expert & Flipkart GRID 8.0 Semifinals to Production Systems",
+      "date": "2026",
+      "readTime": "5 min read",
+      "category": "Competitive Programming",
+      "summary": "How grinding timed contests on LeetCode (1980 Knight), Codeforces (1646 Expert), and CodeChef (4★) carries directly into backend debugging and SchedViz.",
+      "tags": ["Flipkart GRID 8.0", "LeetCode", "Codeforces", "SchedViz"],
+      "sections": [
+        {
+          "heading": "Contest Pressure Builds Edge-Case Instincts",
+          "body": "Competing against 25,000+ participants in LeetCode Weekly Contests and Codeforces rounds trains you to spot off-by-one bounds, integer overflows, and worst-case O(N²) bottlenecks before running your code."
+        },
+        {
+          "heading": "Applying DP & Priority Queues in SchedViz",
+          "body": "That same mindset powered SchedViz: combining OS scheduling policies (FCFS, SJF, SRTF, Round Robin, Priority Aging) with a bitmask Dynamic Programming Multi-Core Optimizer—and later building Path-Finder for visual A*/Dijkstra exploration."
+        }
+      ]
     }
   ]
 }
