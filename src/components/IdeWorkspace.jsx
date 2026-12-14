@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
+  ArrowUpRight,
   Command,
-  ExternalLink,
-  Github,
   Globe,
   MonitorPlay,
   Palette,
+  Star,
+  Tag,
   Terminal,
-  Triangle,
 } from 'lucide-react';
 import portfolio from '../data/portfolio.json';
 import { useTheme } from '../context/useTheme';
@@ -36,6 +35,7 @@ export default function IdeWorkspace({
   const [activeTab, setActiveTab] = useState('about');
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [livePreviewSlugs, setLivePreviewSlugs] = useState({});
+  const [expandedDetails, setExpandedDetails] = useState({});
   const { theme, setTheme } = useTheme();
 
   const currentTheme = THEMES.find((t) => t.id === theme) || THEMES[0];
@@ -49,6 +49,10 @@ export default function IdeWorkspace({
   });
 
   const projectsToRender = filteredProjects.length ? filteredProjects : portfolio.projects;
+
+  const toggleDetails = (slug) => {
+    setExpandedDetails((prev) => ({ ...prev, [slug]: !prev[slug] }));
+  };
 
   return (
     <div className="nb-card mt-4 flex min-w-0 flex-1 flex-col overflow-hidden lg:sticky lg:top-8 lg:mt-0 lg:max-h-[calc(100vh-4rem)] lg:self-start">
@@ -83,7 +87,7 @@ export default function IdeWorkspace({
           })}
         </div>
 
-        {/* Right Controls inside Tab Bar (Theme, Command, Terminal) */}
+        {/* Right Controls inside Tab Bar */}
         <div className="relative flex shrink-0 items-center gap-1.5 px-2.5">
           <button
             type="button"
@@ -110,10 +114,7 @@ export default function IdeWorkspace({
             aria-label="Switch IDE theme"
             className="inline-flex items-center gap-1.5 border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-ink transition hover:border-[var(--tn-blue)]"
           >
-            <span
-              className="h-2.5 w-2.5"
-              style={{ backgroundColor: currentTheme.swatch }}
-            />
+            <span className="h-2.5 w-2.5" style={{ backgroundColor: currentTheme.swatch }} />
             <span className="hidden sm:inline">{currentTheme.label}</span>
             <Palette className="h-3 w-3 text-muted sm:hidden" />
           </button>
@@ -147,7 +148,7 @@ export default function IdeWorkspace({
       </div>
 
       {/* Scrollable Inner Workspace */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6 lg:min-h-0">
+      <div className="flex flex-1 flex-col p-4 sm:p-6 lg:min-h-0">
         <div className="flex flex-col gap-7 lg:flex-1 lg:overflow-y-auto lg:pr-1">
           {/* Active Tech Filter Banner */}
           {selectedTech && (
@@ -172,12 +173,11 @@ export default function IdeWorkspace({
             </div>
           )}
 
-          {/* TAB 1: about.ts (matches saikat.in flow: Recruiter Matcher -> About -> Experience -> Education -> Latest Projects) */}
+          {/* TAB 1: about.ts */}
           {activeTab === 'about' && (
             <>
               <RecruiterMatcher onFilterTech={onSelectTech} />
 
-              {/* About Me */}
               <section id="about" className="space-y-2.5">
                 <span className="nb-section-label">About me</span>
                 <p className="text-sm leading-relaxed text-ink sm:text-base">
@@ -185,7 +185,6 @@ export default function IdeWorkspace({
                 </p>
               </section>
 
-              {/* Experience */}
               <section id="experience" className="space-y-4">
                 <span className="nb-section-label">Experience</span>
 
@@ -194,7 +193,10 @@ export default function IdeWorkspace({
                     <div className="flex flex-col justify-between gap-2 border-b-2 border-line pb-3 sm:flex-row sm:items-center">
                       <div>
                         <h3 className="font-heading text-base font-bold text-ink">{exp.role}</h3>
-                        <p className="font-mono text-xs font-semibold" style={{ color: 'var(--tn-blue)' }}>
+                        <p
+                          className="font-mono text-xs font-semibold"
+                          style={{ color: 'var(--tn-blue)' }}
+                        >
                           {exp.company} · {exp.period}
                         </p>
                       </div>
@@ -223,7 +225,6 @@ export default function IdeWorkspace({
                   </article>
                 ))}
 
-                {/* PORs */}
                 <div className="grid gap-3 sm:grid-cols-2">
                   {portfolio.positionsOfResponsibility.map((por) => (
                     <div key={por.organization} className="nb-card-sm p-4">
@@ -240,7 +241,6 @@ export default function IdeWorkspace({
                 </div>
               </section>
 
-              {/* Education */}
               <section className="space-y-3">
                 <span className="nb-section-label">Education</span>
                 <div className="space-y-2.5">
@@ -272,45 +272,63 @@ export default function IdeWorkspace({
                 </div>
               </section>
 
-              {/* Latest Projects Quick Grid (links to projects.md + Case Study pages) */}
+              {/* Latest Projects Preview List inside about.ts */}
               <section className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="nb-section-label">Latest Projects</span>
+                  <span className="nb-section-label">Latest Projects ({projectsToRender.length})</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('projects')}
                     className="font-mono text-xs font-bold underline underline-offset-4"
                     style={{ color: 'var(--tn-blue)' }}
                   >
-                    Open Vercel UI View →
+                    View all {projectsToRender.length} projects →
                   </button>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   {projectsToRender.map((p) => (
                     <Link
                       key={p.slug}
                       to={`/projects/${p.slug}`}
                       onClick={() => trackEvent('case_study_open', { project: p.slug })}
-                      className="nb-card-sm nb-card-hover flex flex-col justify-between p-4"
+                      className="nb-card-sm nb-card-hover flex flex-col overflow-hidden"
                     >
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-heading text-sm font-bold text-ink">
-                            {p.name} — {p.subtitle}
-                          </h3>
-                          <span className="shrink-0 font-mono text-[10px] text-subtle">
-                            {p.year}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-muted">{p.oneLiner}</p>
+                      <div className="aspect-[16/9] w-full overflow-hidden border-b-2 border-line bg-[#0a0b10]">
+                        <img
+                          src={p.previewImage}
+                          alt={`${p.name} showcase`}
+                          width={1280}
+                          height={720}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
                       </div>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {p.tech.slice(0, 4).map((t) => (
-                          <span key={t} className="nb-tag bg-elevated px-1.5 py-0.5 font-mono text-muted">
-                            {t}
-                          </span>
-                        ))}
+                      <div className="flex flex-1 flex-col justify-between p-4">
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-heading text-sm font-bold text-ink">
+                              {p.name} — {p.subtitle}
+                            </h3>
+                            <span className="shrink-0 font-mono text-[10px] text-subtle">
+                              {p.year}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                            {p.oneLiner}
+                          </p>
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {p.tech.slice(0, 4).map((t) => (
+                            <span
+                              key={t}
+                              className="nb-tag inline-flex items-center gap-1 bg-elevated px-1.5 py-0.5 font-mono text-muted"
+                            >
+                              <Tag className="h-2.5 w-2.5 opacity-70" />
+                              <span>{t}</span>
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </Link>
                   ))}
@@ -319,60 +337,35 @@ export default function IdeWorkspace({
             </>
           )}
 
-          {/* TAB 2: projects.md (Full Neo-Brutalist Vercel UI Showcase) */}
+          {/* TAB 2: projects.md — Stacked Showcase Cards matching Reference Pattern */}
           {activeTab === 'projects' && (
-            <section id="projects" className="space-y-5">
+            <section id="projects" className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="nb-section-label">projects.md · Vercel Showcase</span>
+                  <span className="nb-section-label">projects.md · All Deployed &amp; Featured Work</span>
                   <h2 className="mt-1 font-heading text-xl font-bold text-ink">
-                    Production systems &amp; case studies
+                    Projects built &amp; deployed on Vercel
                   </h2>
                 </div>
-                <span className="font-mono text-xs text-subtle">
-                  {projectsToRender.length} builds
+                <span className="nb-tag bg-elevated px-2.5 py-1 font-mono text-ink">
+                  {projectsToRender.length} Projects
                 </span>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
-                {projectsToRender.map((project, idx) => {
+              <div className="flex flex-col gap-6">
+                {projectsToRender.map((project) => {
                   const liveUrl = project.links?.live;
                   const githubUrl = project.links?.github || portfolio.identity.links.github;
                   const showLiveFrame = Boolean(liveUrl && livePreviewSlugs[project.slug]);
+                  const isExpanded = Boolean(expandedDetails[project.slug]);
 
                   return (
-                    <article
-                      key={project.slug}
-                      className={`nb-card-sm flex flex-col overflow-hidden ${
-                        projectsToRender.length === 3 && idx === 0 ? 'md:col-span-2' : ''
-                      }`}
-                    >
-                      {/* Sharp Vercel Top Chrome */}
-                      <div className="flex items-center justify-between border-b-2 border-line bg-elevated px-3.5 py-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 bg-rose-500" />
-                          <span className="h-2.5 w-2.5 bg-amber-400" />
-                          <span className="h-2.5 w-2.5 bg-emerald-500" />
-                        </div>
-
-                        <div className="flex items-center gap-1.5 border border-line bg-surface px-2.5 py-0.5 font-mono text-[11px] text-muted">
-                          <Triangle className="h-2.5 w-2.5 fill-current text-ink" />
-                          <span className="truncate">{project.vercelHost}</span>
-                        </div>
-
-                        <span
-                          className="font-mono text-[10px] font-bold"
-                          style={{ color: 'var(--tn-green)' }}
-                        >
-                          ● {project.interactiveDemo ? 'SIM' : liveUrl ? 'LIVE' : 'READY'}
-                        </span>
-                      </div>
-
-                      {/* Preview Viewport */}
-                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-line bg-[#161821]">
+                    <article key={project.slug} className="nb-card-sm p-4 sm:p-5">
+                      {/* Studio Cover Frame (or Live Vercel Iframe Toggle) */}
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-2 border-line bg-[#0a0b10]">
                         {showLiveFrame ? (
                           <iframe
-                            title={`${project.name} live preview`}
+                            title={`${project.name} live Vercel site`}
                             src={liveUrl}
                             loading="lazy"
                             className="h-full w-full border-0 bg-white"
@@ -380,9 +373,9 @@ export default function IdeWorkspace({
                         ) : (
                           <img
                             src={project.previewImage}
-                            alt={`${project.name} UI preview`}
-                            width={800}
-                            height={500}
+                            alt={`${project.name} showcase`}
+                            width={1280}
+                            height={720}
                             loading="lazy"
                             className="h-full w-full object-cover"
                           />
@@ -397,109 +390,161 @@ export default function IdeWorkspace({
                                 [project.slug]: !prev[project.slug],
                               }))
                             }
-                            className="nb-shadow-sm absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 border-2 border-[var(--tn-blue)] bg-surface px-2.5 py-1 font-mono text-[11px] font-bold"
+                            className="nb-shadow-sm absolute bottom-3 right-3 inline-flex items-center gap-1.5 border-2 border-[var(--tn-blue)] bg-surface/95 px-2.5 py-1 font-mono text-[11px] font-bold uppercase"
                             style={{ color: 'var(--tn-blue)' }}
                           >
                             <Globe className="h-3 w-3" />
-                            <span>{showLiveFrame ? 'UI Snapshot' : 'Live Iframe'}</span>
+                            <span>{showLiveFrame ? 'Show Cover' : 'Interactive Live View'}</span>
                           </button>
                         )}
                       </div>
 
-                      {/* Body */}
-                      <div className="flex flex-1 flex-col p-4 sm:p-5">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-heading text-lg font-bold text-ink">
-                            {project.name} — {project.subtitle}
-                          </h3>
-                          <span className="shrink-0 font-mono text-xs text-subtle">
-                            {project.year}
-                          </span>
-                        </div>
+                      {/* Title + Featured / Vercel Badge Row */}
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-heading text-lg font-bold text-ink sm:text-xl">
+                          {project.name} - {project.subtitle}
+                        </h3>
 
-                        <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
-                          {project.oneLiner}
-                        </p>
-
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {project.tech.slice(0, 6).map((t) => (
+                        <div className="flex items-center gap-2">
+                          {project.featured && (
                             <span
-                              key={t}
-                              className="nb-tag bg-elevated px-2 py-0.5 font-mono text-muted"
+                              className="inline-flex items-center gap-1 border-2 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider"
+                              style={{
+                                borderColor: 'var(--tn-yellow)',
+                                color: 'var(--tn-yellow)',
+                                backgroundColor: 'rgba(224, 175, 104, 0.12)',
+                              }}
                             >
-                              {t}
+                              <Star className="h-3 w-3 fill-current" />
+                              <span>FEATURED</span>
                             </span>
-                          ))}
-                        </div>
-
-                        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-                          {liveUrl ? (
-                            <a
-                              href={liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={() =>
-                                trackEvent('project_live_click', { project: project.slug })
-                              }
-                              className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 px-3 py-1.5 font-mono text-xs font-bold uppercase text-black"
-                              style={{
-                                borderColor: 'var(--tn-blue)',
-                                backgroundColor: 'var(--tn-blue)',
-                              }}
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                              <span>Live</span>
-                            </a>
-                          ) : project.interactiveDemo ? (
-                            <Link
-                              to={`/projects/${project.slug}#simulator`}
-                              className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 px-3 py-1.5 font-mono text-xs font-bold uppercase text-black"
-                              style={{
-                                borderColor: 'var(--tn-blue)',
-                                backgroundColor: 'var(--tn-blue)',
-                              }}
-                            >
-                              <MonitorPlay className="h-3.5 w-3.5" />
-                              <span>Run Sim</span>
-                            </Link>
-                          ) : (
-                            <Link
-                              to={`/projects/${project.slug}`}
-                              className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 px-3 py-1.5 font-mono text-xs font-bold uppercase"
-                              style={{
-                                borderColor: 'var(--tn-blue)',
-                                color: 'var(--tn-blue)',
-                                backgroundColor: 'var(--accent-primary-soft)',
-                              }}
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                              <span>Vercel UI</span>
-                            </Link>
                           )}
+                          {liveUrl && (
+                            <span
+                              className="inline-flex items-center gap-1 border-2 px-2 py-0.5 font-mono text-[10px] font-bold uppercase"
+                              style={{
+                                borderColor: 'var(--tn-green)',
+                                color: 'var(--tn-green)',
+                                backgroundColor: 'var(--accent-emerald-soft)',
+                              }}
+                            >
+                              ● VERCEL LIVE
+                            </span>
+                          )}
+                        </div>
+                      </div>
 
+                      {/* Description */}
+                      <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                        {project.oneLiner}
+                      </p>
+
+                      {/* Collapsible ▶ DETAILS */}
+                      <div className="mt-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleDetails(project.slug)}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider"
+                          style={{ color: 'var(--tn-blue)' }}
+                        >
+                          <span>{isExpanded ? '▼' : '▶'}</span>
+                          <span>DETAILS</span>
+                        </button>
+
+                        {isExpanded && (
+                          <ul className="mt-2.5 space-y-1.5 border-l-2 border-[var(--tn-blue)] bg-elevated/50 py-2.5 pl-3.5 pr-2 text-xs leading-relaxed text-ink">
+                            {project.highlights.map((h, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <span
+                                  className="font-mono font-bold"
+                                  style={{ color: 'var(--tn-blue)' }}
+                                >
+                                  →
+                                </span>
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      {/* Tag Pills with Tag Icon */}
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {project.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="nb-tag inline-flex items-center gap-1.5 bg-elevated px-2.5 py-1 font-mono text-muted"
+                          >
+                            <Tag className="h-3 w-3 opacity-70" />
+                            <span>{t}</span>
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Divider + Outlined Neo-Brutalist Action Buttons */}
+                      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t-2 border-line pt-4">
+                        {liveUrl && (
                           <a
-                            href={githubUrl}
+                            href={liveUrl}
                             target="_blank"
                             rel="noreferrer"
                             onClick={() =>
-                              trackEvent('project_code_click', { project: project.slug })
+                              trackEvent('project_live_click', { project: project.slug })
                             }
-                            className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 border-line bg-elevated px-3 py-1.5 font-mono text-xs font-bold uppercase text-ink hover:border-[var(--tn-blue)]"
+                            className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 bg-surface px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all hover:-translate-x-[2px] hover:-translate-y-[2px]"
+                            style={{
+                              borderColor: 'var(--tn-blue)',
+                              color: 'var(--tn-blue)',
+                            }}
                           >
-                            <Github className="h-3.5 w-3.5" />
-                            <span>Code</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                            <span>OPEN PROJECT</span>
                           </a>
+                        )}
 
+                        <a
+                          href={githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={() =>
+                            trackEvent('project_code_click', { project: project.slug })
+                          }
+                          className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 bg-surface px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all hover:-translate-x-[2px] hover:-translate-y-[2px]"
+                          style={{
+                            borderColor: 'var(--tn-green)',
+                            color: 'var(--tn-green)',
+                          }}
+                        >
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                          <span>GITHUB</span>
+                        </a>
+
+                        <Link
+                          to={`/projects/${project.slug}`}
+                          onClick={() => trackEvent('case_study_open', { project: project.slug })}
+                          className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 bg-surface px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all hover:-translate-x-[2px] hover:-translate-y-[2px]"
+                          style={{
+                            borderColor: 'var(--tn-purple)',
+                            color: 'var(--tn-purple)',
+                          }}
+                        >
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                          <span>CASE STUDY</span>
+                        </Link>
+
+                        {project.interactiveDemo && (
                           <Link
-                            to={`/projects/${project.slug}`}
-                            onClick={() => trackEvent('case_study_open', { project: project.slug })}
-                            className="ml-auto inline-flex items-center gap-1 font-mono text-xs font-bold underline underline-offset-4"
-                            style={{ color: 'var(--tn-purple)' }}
+                            to={`/projects/${project.slug}#simulator`}
+                            className="nb-shadow-sm inline-flex items-center gap-1.5 border-2 bg-surface px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all hover:-translate-x-[2px] hover:-translate-y-[2px]"
+                            style={{
+                              borderColor: 'var(--tn-orange)',
+                              color: 'var(--tn-orange)',
+                            }}
                           >
-                            <span>Case Study</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
+                            <MonitorPlay className="h-3.5 w-3.5" />
+                            <span>WEB SIMULATOR</span>
                           </Link>
-                        </div>
+                        )}
                       </div>
                     </article>
                   );

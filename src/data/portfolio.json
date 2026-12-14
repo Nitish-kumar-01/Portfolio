@@ -2,7 +2,7 @@
   "meta": {
     "version": "1.0.0",
     "lastUpdated": "2026-12-14",
-    "phase": "Phase 2 - MVP Build"
+    "phase": "Phase 5 - Live Production"
   },
   "identity": {
     "name": "Nitish Kumar",
@@ -77,9 +77,9 @@
       "subtitle": "Full-Stack E-Commerce Platform",
       "year": "2026",
       "featured": true,
-      "vercelHost": "shopforge.vercel.app",
-      "previewImage": "/previews/shopforge-preview.svg",
-      "oneLiner": "Full-stack MERN e-commerce platform with Razorpay HMAC verification, atomic inventory locks, and role-based customer/admin flows.",
+      "vercelHost": "cart-nest-steel.vercel.app",
+      "previewImage": "/previews/shopforge-cover.jpg",
+      "oneLiner": "Production-grade MERN e-commerce platform with Razorpay HMAC verification, atomic stock locks, zero-trust validation, and 417 automated tests.",
       "tech": [
         "React.js",
         "Node.js",
@@ -93,12 +93,12 @@
         "bcrypt"
       ],
       "links": {
-        "github": null,
-        "live": null
+        "github": "https://github.com/Nitish-kumar-01/CartNest",
+        "live": "https://cart-nest-steel.vercel.app"
       },
       "highlights": [
         "Built product catalog, cart, order management, and Razorpay checkout secured with HMAC signature verification.",
-        "Hardened APIs with JWT, RBAC, rate limiting, bcrypt password hashing, and NoSQL injection sanitization.",
+        "Hardened APIs with JWT, RBAC, rate limiting, bcrypt hashing, and NoSQL injection sanitization (417 CI tests passing).",
         "Designed indexed MongoDB schemas for fast product search and prevented overselling via atomic stock updates.",
         "Integrated Multer + ImageKit cloud uploads and role-based React.js protected routes for customer and admin flows."
       ],
@@ -115,9 +115,9 @@
         "hardestChallenge": "Preventing inventory overselling when multiple users attempt to purchase the last unit simultaneously while verifying Razorpay payment authenticity.",
         "solution": "Used conditional atomic MongoDB updates (stock >= qty) before order confirmation and server-side Razorpay HMAC-SHA256 signature verification prior to marking payments settled.",
         "results": [
+          "417 automated backend & integration tests passing in GitHub Actions CI.",
           "Eliminated race-condition overselling via atomic database operations.",
-          "Secured every protected endpoint with JWT, RBAC, rate limiting, and NoSQL injection sanitization.",
-          "Accelerated product catalog lookups with compound and text MongoDB indexes."
+          "Live deployment running on Vercel with MongoDB Atlas."
         ],
         "improvements": [
           "Add Redis caching for hot catalog queries and flash-sale inventory counters.",
@@ -132,9 +132,9 @@
       "subtitle": "Real-Time Chat Application",
       "year": "2026",
       "featured": true,
-      "vercelHost": "chatvista.vercel.app",
-      "previewImage": "/previews/chatvista-preview.svg",
-      "oneLiner": "Real-time direct and group messaging app powered by Socket.IO rooms, presence tracking, and MongoDB persistence.",
+      "vercelHost": "chat-vista-kappa.vercel.app",
+      "previewImage": "/previews/chatvista-cover.jpg",
+      "oneLiner": "Real-time 1:1 and group messaging app powered by Socket.IO rooms, live presence tracking, typing indicators, and MongoDB persistence.",
       "tech": [
         "React.js",
         "Node.js",
@@ -147,8 +147,8 @@
         "Vercel"
       ],
       "links": {
-        "github": null,
-        "live": null
+        "github": "https://github.com/Nitish-kumar-01/ChatVista",
+        "live": "https://chat-vista-kappa.vercel.app"
       },
       "highlights": [
         "Built real-time 1:1 and group chat using Socket.IO rooms with persistent message history in MongoDB.",
@@ -171,7 +171,7 @@
         "results": [
           "Reliable bidirectional room messaging with persisted MongoDB history.",
           "Zero ghost typing indicators via automatic inactivity timeout cleanup.",
-          "Live web application deployed on Vercel with ImageKit avatar uploads."
+          "Live web application deployed on Vercel at chat-vista-kappa.vercel.app."
         ],
         "improvements": [
           "Integrate Redis Pub/Sub adapter to scale Socket.IO horizontally across multiple server instances.",
@@ -186,46 +186,192 @@
       "subtitle": "Process Scheduling Analyzer",
       "year": "Dec 2025",
       "featured": true,
-      "vercelHost": "schedviz-os.cpp",
-      "previewImage": "/previews/schedviz-preview.svg",
-      "oneLiner": "C++ OS CPU scheduling simulator with FCFS, SJF, Round Robin, Priority Aging, and a DP-based Multi-Core Optimizer.",
+      "vercelHost": "schedvizcpuschedulizer.vercel.app",
+      "previewImage": "/previews/schedviz-cover.jpg",
+      "oneLiner": "C++17 OS CPU scheduling simulator & interactive web visualizer supporting FCFS, SJF, SRTF, Round Robin, Priority Aging, and a DP Multi-Core Optimizer.",
       "tech": [
         "C++",
         "STL",
         "Operating Systems",
         "Dynamic Programming",
-        "OOP"
+        "OOP",
+        "JavaScript",
+        "Vercel"
       ],
       "links": {
-        "github": null,
-        "live": null
+        "github": "https://github.com/Nitish-kumar-01/SchedViz-",
+        "live": "https://schedvizcpuschedulizer.vercel.app"
       },
       "interactiveDemo": true,
       "highlights": [
-        "Implemented FCFS, SJF, and Round Robin CPU scheduling algorithms in modular C++ using OOP and STL containers.",
-        "Added Priority Aging to prevent process starvation and built a DP-based Multi-Core Scheduling Optimizer.",
-        "Generated ASCII Gantt charts and comparative tables for Average Waiting Time (AWT) and Turnaround Time (TAT)."
+        "Implemented FCFS, SJF, SRTF, and Round Robin CPU scheduling algorithms in modular C++17 using OOP and STL containers.",
+        "Added Priority Aging to prevent process starvation and built a bitmask-DP Multi-Core Scheduling Optimizer.",
+        "Generated Gantt charts and comparative AWT/TAT tables across both C++ CLI and live Vercel web visualizer."
       ],
       "caseStudy": {
         "problem": "Understanding OS scheduling trade-offs (starvation in SJF/priority vs. context-switch overhead in Round Robin) and multi-core load balancing is hard without visual side-by-side metrics.",
         "users": "CS students and systems engineers comparing CPU scheduling algorithms and optimal core partitioning.",
-        "myRole": "Systems Programmer — architected extensible OOP scheduler interfaces in C++, implemented Priority Aging, and designed the DP Multi-Core Optimizer.",
+        "myRole": "Systems Programmer — architected extensible OOP scheduler interfaces in C++, implemented Priority Aging, and built the Vercel interactive web visualizer.",
         "architecture": [
           { "node": "OOP Scheduler Base", "detail": "Polymorphic interface for pluggable scheduling policies" },
-          { "node": "STL Simulation Engine", "detail": "Priority queues & ready deques for FCFS / SJF / RR" },
-          { "node": "DP Multi-Core Optimizer", "detail": "Subset/partition DP minimizing multi-core makespan" },
-          { "node": "ASCII Gantt & Metrics", "detail": "Timeline chart + AWT / TAT comparative table" }
+          { "node": "STL Simulation Engine", "detail": "Priority queues & ready deques for FCFS / SJF / SRTF / RR" },
+          { "node": "DP Multi-Core Optimizer", "detail": "Bitmask DP minimizing multi-core makespan" },
+          { "node": "Vercel Web Visualizer", "detail": "Live browser Gantt chart + AWT / TAT comparative table" }
         ],
-        "hardestChallenge": "Preventing low-priority starvation while minimizing total makespan across multiple CPU cores.",
-        "solution": "Implemented dynamic Priority Aging that increments waiting process priorities per tick, paired with a Dynamic Programming partition solver for balanced multi-core burst assignment.",
+        "hardestChallenge": "Preventing low-priority starvation while maximizing completed processes within a per-core time budget across CPU cores.",
+        "solution": "Implemented dynamic Priority Aging that increments waiting process priorities per tick, paired with a bitmask Dynamic Programming optimizer for multi-core scheduling.",
         "results": [
-          "Side-by-side AWT and TAT benchmarking across FCFS, SJF, Round Robin, and Aging.",
-          "Eliminated process starvation in priority queues via configurable aging intervals.",
-          "Interactive browser port included right inside this portfolio case study."
+          "Side-by-side AWT and TAT benchmarking across FCFS, SJF, SRTF, Round Robin, and Aging.",
+          "Live interactive web version deployed on Vercel + embedded simulator inside this case study."
         ],
         "improvements": [
           "Add Multi-Level Feedback Queue (MLFQ) and context-switch penalty modeling.",
-          "Compile the C++ core to WebAssembly (WASM) for native-speed browser execution."
+          "Compile the C++17 engine to WebAssembly (WASM) for zero-overhead browser execution."
+        ]
+      }
+    },
+    {
+      "slug": "airquality-lstm",
+      "name": "AirQuality LSTM",
+      "category": "ML / Python",
+      "subtitle": "PM2.5 & PM10 Forecasting Platform",
+      "year": "2026",
+      "featured": false,
+      "vercelHost": "forecasting-pm-2-5-and-pm-10.vercel.app",
+      "previewImage": "/previews/forecasting-cover.jpg",
+      "oneLiner": "End-to-end multi-station deep learning air quality forecasting system predicting PM2.5 and PM10 levels for Korba (CECB/CPCB data).",
+      "tech": [
+        "Python",
+        "PyTorch",
+        "LSTM",
+        "Streamlit",
+        "Time-Series",
+        "Vercel"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/FORECASTING-PM-2.5-AND-PM10",
+        "live": "https://forecasting-pm-2-5-and-pm-10.vercel.app"
+      },
+      "highlights": [
+        "Trained multi-station PyTorch LSTM sequence models on CECB/CPCB monitoring station data for Korba industrial hub.",
+        "Forecasts PM2.5 and PM10 particulate spikes across time horizons with comparative error metrics.",
+        "Published interactive web dashboard deployed on Vercel for real-time station inspection."
+      ],
+      "caseStudy": {
+        "problem": "Coal-mining and power-generation hubs like Korba experience severe particulate spikes that require accurate multi-station forecasting rather than naive single-point averages.",
+        "users": "Environmental analysts and researchers monitoring PM2.5 / PM10 trends across monitoring stations.",
+        "myRole": "ML & Web Developer — built data preprocessing pipelines, PyTorch LSTM forecasting models, and the deployed dashboard.",
+        "architecture": [
+          { "node": "CECB/CPCB Ingestion", "detail": "Multi-station sensor cleaning & sliding-window sequences" },
+          { "node": "PyTorch LSTM Core", "detail": "Multi-variate temporal forecasting for PM2.5 & PM10" },
+          { "node": "Evaluation Metrics", "detail": "RMSE / MAE validation against historical baselines" },
+          { "node": "Vercel Web UI", "detail": "Interactive forecast visualization deployed on Vercel" }
+        ],
+        "hardestChallenge": "Handling missing sensor readings and noisy industrial peaks across stations without degrading multi-step forecast stability.",
+        "solution": "Applied station-aware interpolation, normalized sliding time windows, and regularized sequence-to-horizon LSTM layers.",
+        "results": [
+          "End-to-end forecasting pipeline from raw CPCB data to live Vercel visualization.",
+          "Deployed live web UI at forecasting-pm-2-5-and-pm-10.vercel.app."
+        ],
+        "improvements": [
+          "Incorporate meteorological wind-vector features via attention-based Temporal Fusion Transformers.",
+          "Add automated daily sensor ingestion cron jobs."
+        ]
+      }
+    },
+    {
+      "slug": "campusfest-growth",
+      "name": "CampusFest Growth Center",
+      "category": "Product / Web",
+      "subtitle": "RISA Growth Command Center",
+      "year": "2026",
+      "featured": false,
+      "vercelHost": "risa-growth-center-blond.vercel.app",
+      "previewImage": "/previews/risa-cover.jpg",
+      "oneLiner": "Interactive growth command center featuring live acquisition funnel tracking, targets vs. actuals, budget allocation, and projections.",
+      "tech": [
+        "JavaScript",
+        "Python",
+        "Analytics",
+        "Funnel KPIs",
+        "Vercel"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/risa-growth-center",
+        "live": "https://risa-growth-center-blond.vercel.app"
+      },
+      "highlights": [
+        "Built a working growth command center for campus festival attendee acquisition and conversion tracking.",
+        "Visualized funnel stages, target-vs-actual deltas, channel budget efficiency, and growth projections.",
+        "Deployed live interactive app on Vercel for instant stakeholder walkthroughs."
+      ],
+      "caseStudy": {
+        "problem": "Campus festival growth teams track signups, budgets, and channel drop-offs across fragmented spreadsheets with no unified funnel view.",
+        "users": "Growth APMs and campus fest organizers monitoring funnel conversion and channel ROI.",
+        "myRole": "Builder & Product Thinker — designed the KPI hierarchy, funnel diagnostics, and deployed the live Vercel dashboard.",
+        "architecture": [
+          { "node": "KPI & Funnel Strip", "detail": "Real-time targets vs. actuals & drop-off ratios" },
+          { "node": "Channel Diagnostics", "detail": "Budget allocation & acquisition efficiency breakdown" },
+          { "node": "Projection Simulator", "detail": "Scenario modeling for attendee growth goals" },
+          { "node": "Vercel Edge Hosting", "detail": "Instant shareable live command center" }
+        ],
+        "hardestChallenge": "Translating product growth strategy into an immediately actionable, self-explanatory dashboard for non-technical stakeholders.",
+        "solution": "Structured the UI around high-signal funnel tabs, clear delta indicators, and interactive projection controls.",
+        "results": [
+          "Shipped a complete live growth command center deployed on Vercel.",
+          "Backed by a 3-slide product strategy & growth roadmap."
+        ],
+        "improvements": [
+          "Connect live UTM registration webhooks for real-time funnel updates.",
+          "Add cohort retention tracking across returning attendees."
+        ]
+      }
+    },
+    {
+      "slug": "path-finder",
+      "name": "Path-Finder",
+      "category": "Systems / C++",
+      "subtitle": "Graph Algorithm Visualizer",
+      "year": "2025",
+      "featured": false,
+      "vercelHost": "github.com/Nitish-kumar-01/Path-Finder",
+      "previewImage": "/previews/pathfinder-cover.jpg",
+      "oneLiner": "Interactive grid visualizer demonstrating step-by-step shortest-path traversal with Dijkstra's Algorithm, Breadth-First Search (BFS), and custom obstacles.",
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Dijkstra",
+        "BFS",
+        "Algorithms"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/Path-Finder",
+        "live": null
+      },
+      "highlights": [
+        "Visualizes Dijkstra's weighted shortest-path algorithm and Breadth-First Search (BFS) step by step on an interactive grid.",
+        "Supports drawing obstacle walls, clearing/resetting graphs, and tracing visited vs. optimal path nodes.",
+        "Demonstrates clean graph traversal state separation and animated DOM updates."
+      ],
+      "caseStudy": {
+        "problem": "Students learning graph algorithms struggle to build intuition for how BFS wave-fronts and Dijkstra priority relaxation explore weighted vs. unweighted grids.",
+        "users": "DSA learners and developers exploring shortest-path graph algorithms visually.",
+        "myRole": "Developer — implemented grid state management, wall placement, BFS/Dijkstra solvers, and step-by-step path animation.",
+        "architecture": [
+          { "node": "Interactive 2D Grid", "detail": "Start/end nodes, obstacle walls & reset controls" },
+          { "node": "Graph Solvers", "detail": "Dijkstra priority relaxation & BFS queue traversal" },
+          { "node": "Frame Scheduler", "detail": "Ordered visited-node playback before final shortest path" }
+        ],
+        "hardestChallenge": "Decoupling synchronous algorithm execution from smooth step-by-step visual frame playback.",
+        "solution": "Recorded visited nodes and parent pointers in order during traversal, then animated the replay queue separately before backtracking the shortest path.",
+        "results": [
+          "Clear step-by-step visualization comparing unweighted BFS and Dijkstra traversal.",
+          "Open-source repository published on GitHub."
+        ],
+        "improvements": [
+          "Add A* heuristic search, Bidirectional BFS, and maze generation algorithms.",
+          "Deploy a live Vercel build linked directly to the portfolio."
         ]
       }
     }
@@ -233,7 +379,7 @@
   "skills": [
     {
       "group": "Languages",
-      "items": ["C++", "JavaScript", "SQL", "HTML", "CSS"]
+      "items": ["C++", "JavaScript", "SQL", "HTML", "CSS", "Python"]
     },
     {
       "group": "Frontend",

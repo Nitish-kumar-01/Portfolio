@@ -120,7 +120,7 @@ export default function ProjectDetailPage() {
             </span>
           </div>
 
-          <div className="aspect-[16/10] w-full bg-zinc-950">
+          <div className="aspect-[16/9] w-full bg-[#0a0b10]">
             {liveUrl ? (
               <iframe
                 title={`${project.name} Vercel Live Preview`}
@@ -131,8 +131,8 @@ export default function ProjectDetailPage() {
               <img
                 src={project.previewImage}
                 alt={`${project.name} architecture & UI preview`}
-                width={800}
-                height={500}
+                width={1280}
+                height={720}
                 className="h-full w-full object-cover"
               />
             )}
