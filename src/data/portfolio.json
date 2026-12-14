@@ -336,41 +336,41 @@
       "featured": false,
       "vercelHost": "github.com/Nitish-kumar-01/Path-Finder",
       "previewImage": "/previews/pathfinder-cover.jpg",
-      "oneLiner": "Interactive grid visualizer demonstrating step-by-step shortest-path traversal with Dijkstra's Algorithm, Breadth-First Search (BFS), and custom obstacles.",
+      "oneLiner": "Interactive grid visualizer demonstrating step-by-step pathfinding across A*, Dijkstra's, Best-First Search, BFS, and DFS with adjustable speed controls.",
       "tech": [
         "JavaScript",
         "HTML",
         "CSS",
+        "A*",
         "Dijkstra",
-        "BFS",
-        "Algorithms"
+        "BFS & DFS"
       ],
       "links": {
         "github": "https://github.com/Nitish-kumar-01/Path-Finder",
         "live": null
       },
       "highlights": [
-        "Visualizes Dijkstra's weighted shortest-path algorithm and Breadth-First Search (BFS) step by step on an interactive grid.",
-        "Supports drawing obstacle walls, clearing/resetting graphs, and tracing visited vs. optimal path nodes.",
-        "Demonstrates clean graph traversal state separation and animated DOM updates."
+        "Visualizes A*, Dijkstra's, Best-First Search, Breadth-First Search (BFS), and Depth-First Search (DFS) step by step on an interactive grid.",
+        "Supports 4 visualization speeds (Super Fast, Fast, Medium, Slow), obstacle walls, and graph reset.",
+        "Demonstrates clean traversal state separation and animated shortest-path backtracking."
       ],
       "caseStudy": {
-        "problem": "Students learning graph algorithms struggle to build intuition for how BFS wave-fronts and Dijkstra priority relaxation explore weighted vs. unweighted grids.",
+        "problem": "Students learning graph algorithms struggle to build intuition for how uninformed (BFS/DFS) vs. heuristic/weighted (Dijkstra, Best-First, A*) algorithms explore grids.",
         "users": "DSA learners and developers exploring shortest-path graph algorithms visually.",
-        "myRole": "Developer — implemented grid state management, wall placement, BFS/Dijkstra solvers, and step-by-step path animation.",
+        "myRole": "Developer — implemented grid state management, wall placement, 5 graph solvers, speed controls, and animated backtracking.",
         "architecture": [
-          { "node": "Interactive 2D Grid", "detail": "Start/end nodes, obstacle walls & reset controls" },
-          { "node": "Graph Solvers", "detail": "Dijkstra priority relaxation & BFS queue traversal" },
+          { "node": "Interactive 2D Grid", "detail": "Start/end nodes, obstacle walls, speed selector & reset" },
+          { "node": "5 Graph Solvers", "detail": "A*, Dijkstra, Best-First Search, BFS, and DFS" },
           { "node": "Frame Scheduler", "detail": "Ordered visited-node playback before final shortest path" }
         ],
-        "hardestChallenge": "Decoupling synchronous algorithm execution from smooth step-by-step visual frame playback.",
-        "solution": "Recorded visited nodes and parent pointers in order during traversal, then animated the replay queue separately before backtracking the shortest path.",
+        "hardestChallenge": "Decoupling synchronous algorithm execution from smooth step-by-step visual playback across multiple speed presets.",
+        "solution": "Recorded visited nodes and parent pointers in order during traversal, then animated the replay queue at configurable frame intervals before highlighting the optimal path.",
         "results": [
-          "Clear step-by-step visualization comparing unweighted BFS and Dijkstra traversal.",
+          "Side-by-side visual comparison of A*, Dijkstra, Best-First Search, BFS, and DFS.",
           "Open-source repository published on GitHub."
         ],
         "improvements": [
-          "Add A* heuristic search, Bidirectional BFS, and maze generation algorithms.",
+          "Add recursive division & randomized Prim's maze generators.",
           "Deploy a live Vercel build linked directly to the portfolio."
         ]
       }
