@@ -438,7 +438,7 @@
       "year": "2026",
       "featured": false,
       "embeddable": false,
-      "vercelHost": "github.com/Nitish-kumar-01/Vendor-Performance-Analysis-",
+      "vercelHost": "vendor-analysis.streamlit.app",
       "previewImage": "/previews/vendor-performance-cover.jpg",
       "oneLiner": "Full SQL -> Python -> SciPy -> Power BI procurement analytics pipeline across 128 vendors and 9,651 products uncovering concentration risk and margin drivers.",
       "tech": [
@@ -451,7 +451,7 @@
       ],
       "links": {
         "github": "https://github.com/Nitish-kumar-01/Vendor-Performance-Analysis-",
-        "live": null
+        "live": "https://vendor-analysis.streamlit.app/"
       },
       "highlights": [
         "Processed 10,692 vendor–brand summary records across 128 vendors and 9,651 products via SQLite extraction and Python feature engineering.",
@@ -466,17 +466,17 @@
           { "node": "SQLite Extraction", "detail": "Transactional joins across 128 vendors and 9,651 products" },
           { "node": "Python & SciPy", "detail": "Feature engineering & statistical hypothesis testing" },
           { "node": "Power BI & DAX", "detail": "Multi-page executive profitability & capital dashboard" },
-          { "node": "Streamlit & CI", "detail": "Deployable Streamlit app verified with GitHub Actions CI" }
+          { "node": "Streamlit & CI", "detail": "Live Streamlit Cloud app at vendor-analysis.streamlit.app with GitHub Actions CI" }
         ],
         "hardestChallenge": "Separating statistically significant vendor margin differences from random sample variance across 10,692 vendor–brand records.",
         "solution": "Applied SciPy hypothesis testing alongside SQL-aggregated turnover and freight ratios before surfacing margin winners and capital traps.",
         "results": [
           "Quantified vendor concentration risk (top 10 vendors = 65.69% of total spend).",
-          "End-to-end reproducible analytics pipeline with GitHub Actions CI."
+          "Deployed live interactive dashboard at vendor-analysis.streamlit.app with GitHub Actions CI."
         ],
         "improvements": [
-          "Deploy live public Streamlit Cloud instance linked to the portfolio.",
-          "Add automated ABC/XYZ inventory classification alerts."
+          "Add automated ABC/XYZ inventory classification alerts.",
+          "Add supplier lead-time variance forecasting."
         ]
       }
     }
