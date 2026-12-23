@@ -222,10 +222,10 @@ export default function IdeWorkspace({
                 >
                   <div className="-mx-3 -mt-3 mb-2 h-1" style={{ background: 'var(--tn-green)' }} />
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                    Live Deployments
+                    Portfolio Projects
                   </p>
                   <p className="mt-0.5 font-heading text-lg font-bold text-ink">
-                    {portfolio.projects.length} Deployed
+                    {portfolio.projects.length} Shipped
                   </p>
                 </button>
               </div>

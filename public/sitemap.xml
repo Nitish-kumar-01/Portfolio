@@ -31,6 +31,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nitishkumar.dev/projects/customer-churn-analysis</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nitishkumar.dev/projects/vendor-performance-analysis</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nitishkumar.dev/projects/path-finder</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>

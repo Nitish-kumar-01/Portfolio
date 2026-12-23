@@ -379,6 +379,106 @@
           "Add cohort retention tracking across returning attendees."
         ]
       }
+    },
+    {
+      "slug": "customer-churn-analysis",
+      "name": "Customer Churn Analysis",
+      "category": "Data & Analytics",
+      "subtitle": "Telecom Retention & Revenue-at-Risk Dashboard",
+      "year": "2026",
+      "featured": false,
+      "embeddable": false,
+      "vercelHost": "customer-churn-analy.streamlit.app",
+      "previewImage": "/previews/customer-churn-cover.jpg",
+      "oneLiner": "End-to-end telecom churn investigation across 7,032 customers identifying 26.58% annual churn, $139.1K monthly revenue at risk, and targeted retention levers.",
+      "tech": [
+        "Python",
+        "Streamlit",
+        "Plotly",
+        "PostgreSQL",
+        "Power BI",
+        "Pandas"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/Customer-Churn-Analysis-",
+        "live": "https://customer-churn-analy.streamlit.app/"
+      },
+      "highlights": [
+        "Analyzed 7,032 cleaned IBM Telco records (22 features including engineered tenure cohorts) to isolate drivers behind 26.58% churn and $139,130.85 monthly revenue at risk.",
+        "Found month-to-month contracts churn at 42.71% (15x the 2.85% two-year rate) and 0–12 month customers churn at 47.68%.",
+        "Built a 3-page Executive Summary, Customer Segments, and Retention Recommendations dashboard deployed live on Streamlit Cloud."
+      ],
+      "caseStudy": {
+        "problem": "NexWave Telecommunications was losing over 1 in 4 customers annually (26.58% churn, $139,130.85 monthly revenue at risk) without clear visibility into high-risk contract and payment segments.",
+        "users": "Retention analysts and business stakeholders evaluating churn drivers and ROI of targeted interventions.",
+        "myRole": "Data Analyst — engineered tenure cohort features, ran SQL/Python segmentation, and published the interactive Streamlit + Power BI dashboards.",
+        "architecture": [
+          { "node": "PostgreSQL & Cleaning", "detail": "7,032 cleaned Telco records across 22 analytical features" },
+          { "node": "Cohort & Driver EDA", "detail": "Contract type, tenure window & payment method churn breakdown" },
+          { "node": "Power BI & Plotly", "detail": "3-page Executive Summary, Segments & Recommendations" },
+          { "node": "Streamlit Cloud", "detail": "Live interactive dashboard at customer-churn-analy.streamlit.app" }
+        ],
+        "hardestChallenge": "Translating raw multi-feature churn correlations into concrete, quantified retention actions with measurable revenue impact.",
+        "solution": "Segmented churn by contract type (42.71% vs 2.85%), early tenure (47.68% in months 0–12), and payment mode (45.29% electronic check) to recommend 3 targeted interventions.",
+        "results": [
+          "Quantified $139,130.85 monthly revenue at risk across 2,365 high-risk electronic-check customers.",
+          "Deployed live 3-page Streamlit dashboard at customer-churn-analy.streamlit.app."
+        ],
+        "improvements": [
+          "Add calibrated XGBoost/LightGBM churn probability scoring per customer.",
+          "Add interactive retention ROI what-if sliders."
+        ]
+      }
+    },
+    {
+      "slug": "vendor-performance-analysis",
+      "name": "Vendor Performance Analysis",
+      "category": "Data & Analytics",
+      "subtitle": "Procurement, Profitability & Inventory Analytics",
+      "year": "2026",
+      "featured": false,
+      "embeddable": false,
+      "vercelHost": "github.com/Nitish-kumar-01/Vendor-Performance-Analysis-",
+      "previewImage": "/previews/vendor-performance-cover.jpg",
+      "oneLiner": "Full SQL -> Python -> SciPy -> Power BI procurement analytics pipeline across 128 vendors and 9,651 products uncovering concentration risk and margin drivers.",
+      "tech": [
+        "Python",
+        "SQL",
+        "Pandas",
+        "SciPy",
+        "Power BI",
+        "Streamlit"
+      ],
+      "links": {
+        "github": "https://github.com/Nitish-kumar-01/Vendor-Performance-Analysis-",
+        "live": null
+      },
+      "highlights": [
+        "Processed 10,692 vendor–brand summary records across 128 vendors and 9,651 products via SQLite extraction and Python feature engineering.",
+        "Identified procurement concentration risk where the top 10 of 128 vendors account for 65.69% of total purchasing.",
+        "Validated vendor profitability differences with SciPy statistical hypothesis testing and built a multi-page Power BI & Streamlit dashboard with GitHub Actions CI."
+      ],
+      "caseStudy": {
+        "problem": "Procurement teams need to know which vendors create concentration risk, which slow-moving products tie up working capital, and whether bulk discounts genuinely improve net margins.",
+        "users": "Supply-chain managers and finance analysts auditing vendor profitability and capital efficiency.",
+        "myRole": "Data & Analytics Engineer — wrote SQL joins, Python cleaning & SciPy hypothesis tests, Power BI DAX measures, and Streamlit dashboard.",
+        "architecture": [
+          { "node": "SQLite Extraction", "detail": "Transactional joins across 128 vendors and 9,651 products" },
+          { "node": "Python & SciPy", "detail": "Feature engineering & statistical hypothesis testing" },
+          { "node": "Power BI & DAX", "detail": "Multi-page executive profitability & capital dashboard" },
+          { "node": "Streamlit & CI", "detail": "Deployable Streamlit app verified with GitHub Actions CI" }
+        ],
+        "hardestChallenge": "Separating statistically significant vendor margin differences from random sample variance across 10,692 vendor–brand records.",
+        "solution": "Applied SciPy hypothesis testing alongside SQL-aggregated turnover and freight ratios before surfacing margin winners and capital traps.",
+        "results": [
+          "Quantified vendor concentration risk (top 10 vendors = 65.69% of total spend).",
+          "End-to-end reproducible analytics pipeline with GitHub Actions CI."
+        ],
+        "improvements": [
+          "Deploy live public Streamlit Cloud instance linked to the portfolio.",
+          "Add automated ABC/XYZ inventory classification alerts."
+        ]
+      }
     }
   ],
   "skills": [
@@ -406,8 +506,22 @@
       ]
     },
     {
-      "group": "Databases & DevOps",
-      "items": ["MongoDB", "Mongoose", "Redis", "Docker", "Vercel", "Git", "GitHub", "Postman"]
+      "group": "Databases, Data & DevOps",
+      "items": [
+        "MongoDB",
+        "Mongoose",
+        "PostgreSQL",
+        "Redis",
+        "Pandas",
+        "SciPy",
+        "Power BI",
+        "Streamlit",
+        "Docker",
+        "Vercel",
+        "Git",
+        "GitHub",
+        "Postman"
+      ]
     },
     {
       "group": "Core CS & Concepts",
